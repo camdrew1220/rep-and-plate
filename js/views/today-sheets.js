@@ -1,6 +1,8 @@
-// The sleep and water sheets of the Today tab.
+// The sleep, water and log workout sheets of the Today tab.
 
 import * as db from '../db.js';
+import { formatDay } from '../dates.js';
+import { sortTemplates } from '../workouts.js';
 import { formatNumber, h, numberInput, parseNumber, sheet, trySave } from '../ui.js';
 import { icon } from '../icons.js';
 
@@ -82,5 +84,16 @@ export function openWater({ logs, addWater }) {
       error,
       list,
     ],
+  });
+}
+
+/** Picks what was done on an earlier day. Each choice opens the logging screen for that day. */
+export function openLogWorkout({ day, templates }) {
+  const choice = (id, name) => h('a', { class: 'row today-link', href: `#/workouts/start/${encodeURIComponent(id)}?day=${day}` },
+    h('span', { class: 'row-label' }, name), icon('forward', 18));
+  sheet({
+    title: `Log workout for ${formatDay(day)}`,
+    body: h('div', { class: 'card list card-inset' },
+      sortTemplates(templates).map(({ id, name }) => choice(id, name)), choice('empty', 'Empty workout')),
   });
 }

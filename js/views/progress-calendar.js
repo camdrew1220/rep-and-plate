@@ -5,6 +5,7 @@ import { GROUP_LABELS, groupByType } from '../food.js';
 import { icon } from '../icons.js';
 import { addMonths, dayLogs, describeExercise, monthCells } from '../progress.js';
 import { formatNumber, h, sheet } from '../ui.js';
+import { lengthInMinutes } from '../workouts.js';
 
 const GOALS = [['calories', 'Calories', 'cal'], ['protein', 'Protein', 'g'], ['water', 'Water', 'oz']];
 
@@ -46,10 +47,11 @@ function daySheet(log, today) {
       h('div', { class: `meter meter-${id}`, style: { '--value': totals[id] / targets[id] } }, h('i')))));
 
   const workouts = log.workouts.map((workout) => {
-    const minutes = Math.max(1, Math.round((workout.finishedAt - workout.startedAt) / 60000));
+    const minutes = lengthInMinutes(workout);
+    const details = [!workout.loggedLater && time.format(workout.startedAt), minutes && `${formatNumber(minutes)} min`].filter(Boolean).join(' · ');
     return h('div', { class: 'card card-inset list' },
       h('a', { class: 'row progress-lift', href: `#/workouts/history/${encodeURIComponent(workout.id)}` },
-        h('span', { class: 'row-label' }, h('strong', {}, workout.name), h('span', { class: 'small muted' }, `${time.format(workout.startedAt)} · ${formatNumber(minutes)} min`)),
+        h('span', { class: 'row-label' }, h('strong', {}, workout.name), details && h('span', { class: 'small muted' }, details)),
         icon('forward', 18)),
       workout.exercises.map((exercise) => h('div', { class: 'row' },
         h('span', { class: 'row-label progress-exercise' }, exercise.name, h('span', { class: 'small muted' }, describeExercise(exercise))))),

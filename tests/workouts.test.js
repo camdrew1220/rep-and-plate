@@ -4,7 +4,7 @@ import { cleanRecord, stampRecord } from '../js/schema.js';
 import { SEED_EXERCISES, SEED_TEMPLATES, SEED_VERSION, seedRecords } from '../js/workout-seed.js';
 import {
   activeWorkout, completeSet, copySet, exerciseHistory, finishWorkout, formatClock, formatMinutes, formatSets, hintFor, lastTime, newEntry,
-  newRecords, newWorkout, openSets, recordSummary, recordsIn, summaryLine,
+  lengthInMinutes, newRecords, newWorkout, openSets, recordSummary, recordsIn, summaryLine,
 } from '../js/workouts.js';
 
 const lift = (...sets) => ({ exerciseId: 'bench', name: 'Bench', kind: 'lift', sets: sets.map(([weight, reps, done = true]) => ({ weight, reps, done })) });
@@ -116,4 +116,21 @@ test('wording', () => {
   const { bests, sessions } = exerciseHistory([workout('2026-01-01', [lift([135, 8], [145, 3])])], 'bench', 'lift');
   assert.deepEqual(bests, [['Heaviest set', '145 lb × 3'], ['Estimated one-rep max', '171 lb']]);
   assert.equal(sessions.length, 1);
+});
+
+test('a workout logged later belongs to its day and has no made-up length', () => {
+  const older = workout('2026-12-10', [lift([100, 8])]);
+  const newer = workout('2026-12-20', [lift([150, 8])]);
+  const make = (workouts) => newWorkout({ template: TEMPLATE, exercises: EXERCISES, workouts, date: '2026-12-15', now: Date.now(), loggedLater: true });
+  const late = make([older, newer]);
+  assert.equal(late.startedAt, new Date(2026, 11, 15, 12).getTime());
+  assert.equal(lastTime([older, newer], 'bench', 'lift', late).date, '2026-12-10', 'not the later one');
+  assert.equal(make([late]).startedAt, late.startedAt + 60000, 'a second one that day comes after');
+  const done = { ...late, exercises: [lift([110, 8])] };
+  const plain = finishWorkout(done, Date.now());
+  assert.equal(lengthInMinutes(plain), null);
+  assert.equal(summaryLine(plain), '1 exercise · 1 set');
+  const timed = finishWorkout({ ...done, minutes: 50 }, Date.now());
+  assert.equal(lengthInMinutes(timed), 50);
+  assert.ok(!('minutes' in timed));
 });

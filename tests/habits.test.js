@@ -63,7 +63,7 @@ test('the weigh-in nudge shows on its day until a weight is logged', () => {
 
 test('the next workout follows the list, then your own order', () => {
   const templates = ['push', 'pull', 'legs', 'upper'].map((id, order) => ({ id, order }));
-  const next = (...ids) => nextTemplate([...templates].reverse(), ids.map((templateId, i) => ({ templateId, startedAt: i, finishedAt: i + 1 })))?.id;
+  const next = (...ids) => nextTemplate([...templates].reverse(), ids.map((templateId, i) => ({ templateId, date: TODAY, startedAt: i, finishedAt: i + 1 })))?.id;
   assert.equal(next(), 'push');
   assert.equal(next('push'), 'pull');
   assert.equal(next('upper'), 'push');
@@ -71,4 +71,6 @@ test('the next workout follows the list, then your own order', () => {
   assert.equal(next('push', 'pull', 'deleted', null), 'legs');
   assert.equal(next('push', 'push'), 'push');
   assert.equal(nextTemplate([], []), null);
+  const done = (templateId, date, startedAt) => ({ templateId, date, startedAt, finishedAt: startedAt });
+  assert.equal(nextTemplate(templates, [done('pull', '2026-12-21', 1), done('push', '2026-12-20', 2)]).id, 'legs', 'by day, not by when it was entered');
 });

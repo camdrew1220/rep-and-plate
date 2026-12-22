@@ -1,6 +1,7 @@
 // Workout logic: starting and finishing, last-time numbers, personal records, wording.
 // No browser APIs. "Counted" sets are ticked ones; only finished workouts are history.
 
+import { dayToDate } from './dates.js';
 import { estimatedOneRepMax, isFinished } from './totals.js';
 
 export const KIND_NAMES = { lift: 'Lift', bodyweight: 'Bodyweight', cardio: 'Cardio' };
@@ -83,14 +84,20 @@ export function newEntry(exercise, workouts, before) {
   return planEntry(exercise, last?.sets.length ?? (exercise.kind === 'cardio' ? 1 : 3), '', last);
 }
 
-/** A new unfinished workout. `template` may be null for an empty one. */
-export function newWorkout({ template, exercises, workouts, date, now }) {
+/** The start time given to a workout logged after its day: noon, or just after the other workouts of that day. */
+export const laterStart = (workouts, date) =>
+  Math.max(dayToDate(date).getTime(), ...workouts.filter((workout) => workout.date === date).map(({ startedAt }) => startedAt + 60000));
+
+/** A new unfinished workout. `template` may be null for an empty one. `loggedLater` is for one done on an earlier day. */
+export function newWorkout({ template, exercises, workouts, date, now, loggedLater = false }) {
+  const startedAt = loggedLater ? laterStart(workouts, date) : now;
   const byId = new Map(exercises.map((exercise) => [exercise.id, exercise]));
   return {
-    date, name: template?.name ?? 'Workout', templateId: template?.id ?? null, startedAt: now, finishedAt: null, notes: '',
+    date, name: template?.name ?? 'Workout', templateId: template?.id ?? null, startedAt, finishedAt: null, notes: '',
+    ...(loggedLater && { loggedLater }),
     exercises: (template?.exercises ?? []).filter(({ exerciseId }) => byId.has(exerciseId)).map(({ exerciseId, sets, reps }) => {
       const exercise = byId.get(exerciseId);
-      return planEntry(exercise, sets, reps, lastTime(workouts, exerciseId, exercise.kind));
+      return planEntry(exercise, sets, reps, lastTime(workouts, exerciseId, exercise.kind, loggedLater ? { date, startedAt } : null));
     }),
   };
 }
@@ -120,9 +127,13 @@ export function keepDone(workout, { countFilled = false } = {}) {
 
 const FORGOTTEN_AFTER = 45 * 60000;
 
-/** Ends a workout. If nothing was logged for a long while, it ended at the last change, not now. */
+/**
+ * Ends a workout. If nothing was logged for a long while, it ended at the last change, not now.
+ * One logged later takes the length typed in, or none.
+ */
 export function finishWorkout(workout, now, options) {
-  const { restEndsAt, ...rest } = keepDone(workout, options);
+  const { restEndsAt, minutes, ...rest } = keepDone(workout, options);
+  if (workout.loggedLater) return { ...rest, finishedAt: workout.startedAt + (minutes ?? 0) * 60000 };
   const lastChange = Math.max(workout.updatedAt ?? now, workout.startedAt);
   return { ...rest, finishedAt: now - lastChange > FORGOTTEN_AFTER ? lastChange : now };
 }
@@ -270,10 +281,17 @@ export const countSets = (workout) => workout.exercises.reduce((sum, entry) => s
 
 export const plural = (count, word) => `${count.toLocaleString('en-US')} ${word}${count === 1 ? '' : 's'}`;
 
+/** Whole minutes from start to finish, at least 1. Null when a workout logged later has no length. */
+export function lengthInMinutes({ startedAt, finishedAt, loggedLater }) {
+  if (loggedLater && finishedAt === startedAt) return null;
+  return Math.max(1, Math.round((finishedAt - startedAt) / 60000));
+}
+
 /** "5 exercises · 16 sets · 52 min" */
 export function summaryLine(workout) {
   const parts = [plural(workout.exercises.length, 'exercise'), plural(countSets(workout), 'set')];
-  if (isFinished(workout)) parts.push(formatMinutes(Math.max(60, Math.round((workout.finishedAt - workout.startedAt) / 60000) * 60)));
+  const minutes = isFinished(workout) ? lengthInMinutes(workout) : null;
+  if (minutes) parts.push(formatMinutes(minutes * 60));
   return parts.join(' · ');
 }
 

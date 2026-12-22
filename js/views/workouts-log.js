@@ -7,7 +7,7 @@ import { navigate, refresh } from '../router.js';
 import { confirmSheet, formatNumber, h, numberInput, parseNumber, segmented, sheet, subHeader, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import {
-  REQUIRED_FIELDS, blankSet, completeSet, copySet, countSets, finishWorkout, formatClock, formatSets, hintFor, keepDone, lastTime, newEntry,
+  REQUIRED_FIELDS, blankSet, completeSet, copySet, countSets, finishWorkout, formatClock, formatSets, hintFor, keepDone, lastTime, laterStart, lengthInMinutes, newEntry,
   openSets, plural, recordsIn, toMinutes,
 } from '../workouts.js';
 import { listActions, menuSheet, pickExercises, saveInTurn } from './workouts-shared.js';
@@ -42,7 +42,9 @@ function celebrate(records) {
 
 /** Fills `page` with the logging screen for `workout`, a record this page may change. */
 export async function mountLog(page, workout, { today, signal }) {
-  const isLive = workout.finishedAt == null;
+  const isOpen = workout.finishedAt == null;
+  const isLive = isOpen && !workout.loggedLater; // happening now: clock, rest timer, celebrations
+  const dayAddress = () => `/today?day=${workout.date}`; // one logged later was started from its day
   const [workouts, settings] = await Promise.all([db.getAll('workouts'), db.getSettings()]);
   let restSeconds = settings.restSeconds;
   let isClosed = false;
@@ -227,19 +229,19 @@ export async function mountLog(page, workout, { today, signal }) {
       if (!answer) return;
       countFilled = answer === 'count';
     }
-    const result = isLive ? finishWorkout(workout, Date.now(), { countFilled }) : keepDone(workout, { countFilled });
+    const result = isOpen ? finishWorkout(workout, Date.now(), { countFilled }) : keepDone(workout, { countFilled });
     if (!result.exercises.length) {
-      return toast(isLive ? 'Tick at least one set first, or discard the workout' : 'Tick at least one set, or delete the workout');
+      return toast(isOpen ? 'Tick at least one set first, or discard the workout' : 'Tick at least one set, or delete the workout');
     }
     const { blank } = openSets(workout);
-    if (isLive && blank && !(await confirmSheet({
+    if (isOpen && blank && !(await confirmSheet({
       title: 'Finish now?', message: `${plural(blank, 'planned set')} not done will be left out.`, confirmLabel: 'Finish workout',
     }))) return;
     await closeWith(async () => {
       await db.put('workouts', result);
       if (isLive) stopRest();
-    }, `/workouts/history/${workout.id}`);
-    if (isClosed && isLive) toast('Workout saved');
+    }, isOpen && !isLive ? dayAddress() : `/workouts/history/${workout.id}`);
+    if (isClosed && isOpen) toast('Workout saved');
   }
 
   async function discard() {
@@ -252,7 +254,7 @@ export async function mountLog(page, workout, { today, signal }) {
     await closeWith(async () => {
       await db.remove('workouts', workout.id);
       stopRest();
-    }, '/workouts');
+    }, isLive ? '/workouts' : dayAddress());
   }
 
   // ---- Page ----
@@ -264,6 +266,21 @@ export async function mountLog(page, workout, { today, signal }) {
     const time = isLive ? `${formatClock((Date.now() - workout.startedAt) / 1000)} · ` : `${formatDay(workout.date, today)} · `;
     status.textContent = `${time}${done} of ${plural(done + filled + blank, 'set')} done`;
   }
+
+  const shownLength = () => (isOpen ? workout.minutes : lengthInMinutes(workout)) ?? '';
+  const lengthInput = numberInput({ value: shownLength(), class: 'input', placeholder: workout.loggedLater ? 'Optional' : '' });
+  lengthInput.addEventListener('change', () => {
+    const typed = parseNumber(lengthInput.value);
+    const isCleared = lengthInput.value.trim() === '' && workout.loggedLater;
+    if (!isCleared && !(Number.isInteger(typed) && typed >= 1 && typed < 600)) {
+      toast('Enter 1 to 599 minutes');
+    } else {
+      if (isOpen) workout.minutes = typed;
+      else workout.finishedAt = workout.startedAt + (typed ?? 0) * 60000;
+      save();
+    }
+    lengthInput.value = shownLength();
+  });
 
   const details = h('section', { class: 'section' }, h('h2', { class: 'section-title' }, 'Details'), h('div', { class: 'card workouts-form' },
     h('label', { class: 'field' }, h('span', {}, 'Name'), h('input', {
@@ -280,11 +297,17 @@ export async function mountLog(page, workout, { today, signal }) {
       onchange: async (event) => {
         const day = event.target.value;
         if (!isDayKey(day) || day > dayKey()) return void (event.target.value = workout.date);
+        if (workout.loggedLater) {
+          const startedAt = laterStart(workouts.filter(({ id }) => id !== workout.id), day);
+          if (!isOpen) workout.finishedAt += startedAt - workout.startedAt;
+          workout.startedAt = startedAt;
+        }
         workout.date = day;
         await save();
         if (!signal.aborted) refresh(); // "last time" depends on the day
       },
     })),
+    !isLive && h('label', { class: 'field' }, h('span', {}, 'Length in minutes'), lengthInput),
     h('label', { class: 'field' }, h('span', {}, 'Notes'), h('textarea', {
       class: 'input', rows: '2', value: workout.notes ?? '', onchange: (event) => { workout.notes = event.target.value.trim(); save(); },
     }))));
@@ -293,12 +316,12 @@ export async function mountLog(page, workout, { today, signal }) {
   progress();
   page.classList.add('workouts-log');
   page.append(...[
-    subHeader(workout.name, isLive ? '/workouts' : `/workouts/history/${workout.id}`,
-      h('button', { type: 'button', class: 'btn btn-primary', onclick: finish }, isLive ? 'Finish' : 'Done')),
+    subHeader(workout.name, isLive ? '/workouts' : isOpen ? dayAddress() : `/workouts/history/${workout.id}`,
+      h('button', { type: 'button', class: 'btn btn-primary', onclick: finish }, isOpen ? 'Finish' : 'Done')),
     status, list,
     h('button', { type: 'button', class: 'btn btn-block workouts-add', onclick: addExercises }, icon('plus', 20), 'Add exercise'),
     details,
-    isLive && h('button', { type: 'button', class: 'btn btn-block workouts-discard', onclick: discard }, 'Discard workout'),
+    isOpen && h('button', { type: 'button', class: 'btn btn-block workouts-discard', onclick: discard }, 'Discard workout'),
   ].filter(Boolean));
   if (!isLive) return;
 

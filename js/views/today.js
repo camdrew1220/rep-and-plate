@@ -9,10 +9,11 @@ import { needsInstall } from '../pwa.js';
 import { navigate } from '../router.js';
 import { targetsOn } from '../targets.js';
 import { isFinished } from '../totals.js';
+import { activeWorkout, lengthInMinutes } from '../workouts.js';
 import { formatNumber, h, toast, trySave } from '../ui.js';
 import { exportBackup } from './export-backup.js';
 import { openAddFood } from './food-entry.js';
-import { openSleep, openWater } from './today-sheets.js';
+import { openLogWorkout, openSleep, openWater } from './today-sheets.js';
 import { openWeighIn } from './weigh-in-sheet.js';
 
 const STORES = ['food', 'water', 'sleep', 'weighIns', 'workouts', 'templates', 'targets'];
@@ -88,19 +89,26 @@ const notice = (iconName, text, action) => h('div', { class: 'card notice today-
 function workoutCard({ workouts, templates }, day, today) {
   const finished = workouts.filter((workout) => workout.date === day && isFinished(workout)).sort((a, b) => a.startedAt - b.startedAt);
   const rows = finished.map((workout) => {
-    const minutes = Math.round((workout.finishedAt - workout.startedAt) / 60000);
-    const details = [plural(workout.exercises.length, 'exercise'), minutes > 0 && minutes < 600 && `${minutes} min`].filter(Boolean);
+    const minutes = lengthInMinutes(workout);
+    const details = [plural(workout.exercises.length, 'exercise'), minutes && minutes < 600 && `${minutes} min`].filter(Boolean);
     return h('a', { class: 'row today-link', href: `#/workouts/history/${encodeURIComponent(workout.id)}` },
       h('span', { class: 'today-done' }, icon('check', 18)),
       h('span', { class: 'row-label' }, h('strong', {}, workout.name), h('span', { class: 'muted small today-sub' }, details.join(' · '))),
       icon('forward', 18));
   });
-  if (day !== today) return h('div', { class: 'card list' }, rows.length ? rows : h('p', { class: 'row muted' }, 'No workout'));
-
-  const active = workouts.filter((workout) => !isFinished(workout)).sort((a, b) => b.startedAt - a.startedAt)[0];
+  const active = activeWorkout(workouts);
+  if (day !== today && active?.date !== day) {
+    // One workout at a time, so an unfinished one opens first (and says so).
+    const log = () => (active ? navigate('/workouts/start/empty') : openLogWorkout({ day, templates }));
+    const button = h('button', { type: 'button', class: `btn btn-block ${rows.length ? '' : 'btn-primary'}`, onclick: log },
+      icon(rows.length ? 'plus' : 'workouts', 22), rows.length ? 'Log another workout' : 'Log workout');
+    return h('div', { class: 'today-stack' }, rows.length > 0 && h('div', { class: 'card list' }, rows),
+      rows.length ? button : h('div', { class: 'card' }, button));
+  }
   if (active) {
+    const state = !active.loggedLater ? 'In progress' : active.date === day ? 'Not finished' : `Not finished · ${formatDay(active.date, today)}`;
     return h('div', { class: 'card list' }, rows, h('div', { class: 'row' },
-      h('span', { class: 'row-label' }, h('strong', {}, active.name), h('span', { class: 'muted small today-sub' }, 'In progress')),
+      h('span', { class: 'row-label' }, h('strong', {}, active.name), h('span', { class: 'muted small today-sub' }, state)),
       h('a', { class: 'btn btn-primary', href: '#/workouts/active' }, 'Continue')));
   }
   if (rows.length) return h('div', { class: 'card list' }, rows);

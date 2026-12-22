@@ -160,10 +160,63 @@ async function checkDaysAndWorkouts(server, colorScheme) {
   await browser.close();
 }
 
+async function checkLogEarlier(server, colorScheme) {
+  const { browser, page, errors } = await open(server, colorScheme);
+  await page.evaluate(() => (location.hash = '#/today?day=2026-12-18'));
+  await page.locator('h1', { hasText: 'Friday' }).waitFor();
+  await shot(page, `${colorScheme}-log-workout`);
+  await page.getByRole('button', { name: 'Log workout' }).tap();
+  await shot(page, `${colorScheme}-sheet-log-workout`);
+  await page.locator('dialog a', { hasText: 'Push' }).tap();
+  await page.locator('.workouts-status', { hasText: 'Fri, Dec 18 · 0 of' }).waitFor();
+  await sheetsGone(page); // a closing sheet still blocks typing
+  const bench = page.locator('.workouts-entry').first();
+  await bench.getByLabel('Set 1: Weight in pounds').fill('135');
+  await bench.getByLabel('Set 1: Reps').fill('8');
+  await bench.getByLabel('Set 1 done').tap();
+  assert.equal(await page.locator('.workouts-rest').count(), 0, 'no rest timer for a past workout');
+  await page.getByLabel('Length in minutes').fill('50');
+  await page.getByLabel('Length in minutes').blur();
+  await shot(page, `${colorScheme}-log-earlier`);
+  await page.getByLabel('Back', { exact: true }).tap();
+  await page.getByText('Not finished').waitFor();
+  await page.evaluate(() => (location.hash = '#/today'));
+  await page.getByText('Not finished · Fri, Dec 18').waitFor();
+  await page.getByText('Continue').tap();
+  await page.getByRole('button', { name: 'Finish', exact: true }).tap();
+  await page.getByRole('button', { name: 'Finish workout' }).tap();
+  await page.locator('.today-link', { hasText: '1 exercise · 50 min' }).waitFor();
+  await page.locator('h1', { hasText: 'Friday' }).waitFor();
+  await sheetsGone(page);
+  await shot(page, `${colorScheme}-logged-earlier`);
+  const [saved] = await all(page, 'workouts');
+  assert.equal(saved.date, '2026-12-18');
+
+  await page.locator('.today-link').tap();
+  await page.getByRole('link', { name: 'Edit' }).tap();
+  await page.getByLabel('Length in minutes').fill('');
+  await page.getByLabel('Length in minutes').blur();
+  await page.getByRole('button', { name: 'Done', exact: true }).tap();
+  await page.getByText('Pounds lifted').waitFor();
+  assert.equal(await page.locator('.workouts-stat').count(), 2, 'no time shown without a length');
+  await page.evaluate(() => (location.hash = '#/today?day=2026-12-18'));
+  await page.getByRole('button', { name: 'Log another workout' }).tap();
+  await page.locator('dialog a', { hasText: 'Empty workout' }).tap();
+  await page.getByRole('button', { name: 'Discard workout' }).tap();
+  await page.locator('dialog').getByRole('button', { name: 'Discard workout' }).tap();
+  await page.locator('h1', { hasText: 'Friday' }).waitFor();
+  assert.equal((await all(page, 'workouts')).length, 1);
+  assert.deepEqual(errors, []);
+  await browser.close();
+  step(`${colorScheme}: a forgotten workout is logged on its own day`);
+}
+
 const server = await startServer();
 await checkLogging(server);
 await checkDaysAndWorkouts(server, 'light');
 await checkDaysAndWorkouts(server, 'dark');
+await checkLogEarlier(server, 'light');
+await checkLogEarlier(server, 'dark');
 const small = await open(server, 'light', { width: 320, height: 568 });
 await shot(small.page, 'light-small');
 await small.browser.close();
