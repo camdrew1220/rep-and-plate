@@ -1,7 +1,6 @@
 /* The Today tab. Prefix class names with "today-". */
 
-.today-header { margin-inline: calc(var(--s2) * -1); }
-.today-header .icon-btn:disabled { opacity: 0.25; }
+.today-header .icon-btn { background: var(--card); }
 .today-date { position: relative; flex: 1; min-width: 0; text-align: center; }
 .today-date h1 { font-size: 1.75rem; }
 .today-date p { display: flex; align-items: center; justify-content: center; gap: var(--s1); }

@@ -95,6 +95,8 @@ export default {
     if (place === 'history') return mountHistory(page, context);
     if (place === 'exercises') return id ? mountExercise(page, id, context) : mountExercises(page);
     if (place === 'templates' && id) return mountTemplate(page, id);
+    // Coming from another tab, such as after logging water, goes straight back to the workout in progress.
+    if (context.from && context.from !== 'workouts' && activeWorkout(await db.getAll('workouts'))) return leaveTo('/workouts/active');
     return mountHome(page, context);
   },
 };

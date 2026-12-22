@@ -2,9 +2,7 @@
 
 /* ---- Headers, rows, forms ---- */
 
-.workouts-header { justify-content: flex-start; margin-left: calc(-1 * var(--s3)); gap: var(--s1); margin-bottom: var(--s2); }
-.workouts-header h1 { flex: 1; min-width: 0; font-size: 1.625rem; overflow-wrap: anywhere; }
-.workouts-status { margin: calc(-1 * var(--s2)) var(--s1) var(--s4); font-variant-numeric: tabular-nums; }
+.workouts-status { margin: calc(-1 * var(--s4)) var(--s1) var(--s4); font-variant-numeric: tabular-nums; }
 .workouts-link { color: var(--text); text-decoration: none; }
 .workouts-link:active { background: var(--inset); }
 .workouts-link > .icon { color: var(--muted); }
@@ -34,7 +32,7 @@
 
 .workouts-log { padding-bottom: calc(var(--tab-bar) + var(--safe-bottom) + 96px); }
 /* Stays in view, so Finish is always one tap away. */
-.workouts-log .workouts-header {
+.workouts-log .sub-header {
   position: sticky;
   z-index: 5;
   top: 0;

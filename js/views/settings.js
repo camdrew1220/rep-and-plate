@@ -1,13 +1,14 @@
 // The Settings tab.
 
 import * as db from '../db.js';
-import { backupFileName, buildBackup, readBackup } from '../backup.js';
+import { readBackup } from '../backup.js';
 import { WEEKDAYS, dayKey, formatDay } from '../dates.js';
 import { TARGET_LIMITS, suggestTargets } from '../targets.js';
 import { installedVersion, isInstalled } from '../pwa.js';
 import { navigate, refresh } from '../router.js';
 import { confirmSheet, formatNumber, h, numberInput, pageHeader, parseNumber, sheet, toast, trySave } from '../ui.js';
 import { icon } from '../icons.js';
+import { exportBackup } from './export-backup.js';
 
 const TARGETS = [
   ['calories', 'Calories', 'cal'],
@@ -83,35 +84,6 @@ function loggingSection(settings) {
 }
 
 // ---- Backup ----
-
-/** Hands the file to the share sheet on a phone, or downloads it. False when cancelled. */
-async function saveFile(name, text) {
-  const file = new File([text], name, { type: 'application/json' });
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      return true;
-    } catch (error) {
-      if (error.name === 'AbortError') return false;
-      console.warn('Sharing failed, downloading instead', error);
-    }
-  }
-  const url = URL.createObjectURL(file);
-  const link = h('a', { href: url, download: name });
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-  return true;
-}
-
-const exportBackup = () => trySave(async () => {
-  const now = Date.now();
-  if (!(await saveFile(backupFileName(new Date(now)), buildBackup(await db.readEverything(), now)))) return;
-  await db.setSetting('lastBackupAt', now);
-  await refresh();
-  toast('Backup exported');
-});
 
 const plural = (count, one, many = `${one}s`) => `${formatNumber(count)} ${count === 1 ? one : many}`;
 

@@ -69,7 +69,6 @@
 .progress-lift .small { display: block; }
 .progress-lift .icon { color: var(--muted); }
 .progress-lift-value { text-align: right; }
-.progress-back { display: inline-flex; align-items: center; min-height: 44px; margin-left: -6px; font-weight: 550; text-decoration: none; }
 .progress-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-bottom: var(--s4); }
 .progress-tiles h3 { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-small); }
 

@@ -38,12 +38,10 @@
 
 /* ---- History ---- */
 
-.food-history-header { justify-content: flex-start; gap: 0; margin-left: calc(-1 * var(--s3)); }
 .food-filters { display: grid; gap: var(--s3); }
 .food-filters .segmented button { padding: 0 2px; font-size: var(--text-small); }
 .food-search { position: relative; }
 .food-search .icon { position: absolute; left: var(--s3); top: 14px; color: var(--muted); pointer-events: none; }
 .food-search .input { padding-left: 42px; }
-.food-search .input, .food-filters .segmented { background: var(--card); }
-.food-filters .segmented button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.food-search .input { background: var(--card); }
 .food-more { margin-top: var(--s4); background: var(--card); color: var(--accent); }

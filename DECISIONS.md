@@ -98,4 +98,17 @@ What was decided and why. Add new ones under your area.
   so a lighter set with more reps still shows as progress. Changes compare with the last session before the range.
 - **Only lifts have strength charts.** Bodyweight and cardio exercises show in the calendar's day details.
 - **Sleep and body weight use the green accent**, because the other colors belong to calories, protein and water.
-- **"Log weight" opens the Today tab's weigh-in sheet** (`#/today?weigh=1`), so there is one place to log it.
+- **"Log weight" opens the same weigh-in sheet as Today, over the charts.** Going through the Today tab left you there, and iOS
+  shows the keypad only for a sheet opened straight from a tap.
+
+## Version 1 polish
+
+- **Coming to Workouts from another tab opens the workout in progress.** Logging water between sets is common, and it cost an
+  extra tap on Continue each time. The back arrow still leads to the tab's first page.
+- **The backup reminder on Today saves the backup itself**, instead of leading to Settings.
+- **Today asks to add the app to the home screen when it is open in Safari on an iPhone**, because anything logged there does not
+  carry over to the home screen app.
+- **Pages below a tab's first page share one header** (`subHeader` in js/ui.js), and the chosen part of a segmented control has
+  its own color (`--selected`), because the card color looked pressed in instead of raised in dark mode.
+- **`tests/browser/days.mjs` uses the app for eight days through its screens, mostly offline**, because the tabs were built
+  separately and the links between them were the least tested part. It also fails if a control is too small to tap.

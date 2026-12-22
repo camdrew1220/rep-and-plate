@@ -4,13 +4,13 @@ import * as db from '../db.js';
 import { dayKey, formatDay, isDayKey } from '../dates.js';
 import { addRest, allowSound, currentRest, onRestChange, startRest, stopRest } from '../rest-timer.js';
 import { navigate, refresh } from '../router.js';
-import { confirmSheet, formatNumber, h, numberInput, parseNumber, segmented, sheet, toast } from '../ui.js';
+import { confirmSheet, formatNumber, h, numberInput, parseNumber, segmented, sheet, subHeader, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import {
   REQUIRED_FIELDS, blankSet, completeSet, copySet, countSets, finishWorkout, formatClock, formatSets, hintFor, keepDone, lastTime, newEntry,
   openSets, plural, recordsIn, toMinutes,
 } from '../workouts.js';
-import { listActions, menuSheet, pickExercises, saveInTurn, subHeader } from './workouts-shared.js';
+import { listActions, menuSheet, pickExercises, saveInTurn } from './workouts-shared.js';
 
 const asIs = { show: (value) => value, read: (value) => value };
 const minutes = { show: toMinutes, read: (value) => Math.round(value * 60) };
@@ -382,6 +382,7 @@ export async function mountLog(page, workout, { today, signal }) {
   stayAwake();
   signal.addEventListener('abort', () => {
     clearInterval(ticking);
+    document.querySelector('.workouts-cheer')?.remove();
     lock?.release().catch(() => {});
   });
 }

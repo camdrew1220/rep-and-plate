@@ -84,13 +84,12 @@ async function checkLogging(server) {
   await page.getByRole('button', { name: /Weight 151.3 lb/ }).waitFor();
   assert.equal(await page.getByText("It's weigh-in day.").count(), 0);
   await sheetsGone(page);
-  await page.goto(`${server.url}#/today?weigh=1`);
+  await page.getByRole('button', { name: /Weight 151.3 lb/ }).tap();
   await page.getByRole('button', { name: 'Delete weigh-in' }).tap();
   await page.locator('.toast', { hasText: 'Weigh-in deleted' }).waitFor();
   assert.equal((await all(page, 'weighIns')).length, 0);
   await page.locator('.toast button').tap();
   await page.getByRole('button', { name: /Weight 151.3 lb/ }).waitFor();
-  assert.equal(new URL(page.url()).hash, '#/today');
   step('weigh-in: the nudge, saving, and delete with undo');
 
   await put(page, 'food', { date: '2026-12-20', type: 'lunch', name: 'Sample lunch', calories: 2180, protein: 95 });

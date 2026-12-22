@@ -3,10 +3,10 @@
 import * as db from '../db.js';
 import { dayToDate, formatDay } from '../dates.js';
 import { navigate } from '../router.js';
-import { confirmSheet, emptyState, h, toast } from '../ui.js';
+import { confirmSheet, emptyState, h, subHeader, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import { countSets, finishedNewestFirst, formatMinutes, formatSets, recordSummary, summaryLine, totalLifted } from '../workouts.js';
-import { attempt, linkRow, section, subHeader } from './workouts-shared.js';
+import { attempt, linkRow, section } from './workouts-shared.js';
 
 export const workoutRow = (workout, today) =>
   linkRow(`/workouts/history/${workout.id}`, workout.name, `${formatDay(workout.date, today)} · ${summaryLine(workout)}`);
