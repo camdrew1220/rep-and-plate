@@ -95,6 +95,18 @@ export function toast(message, action) {
   toastTimer = setTimeout(() => element.remove(), action ? 5000 : 2800);
 }
 
+/** Runs a save and says so if it fails, instead of failing silently. Resolves true when saved. */
+export async function trySave(work) {
+  try {
+    await work();
+    return true;
+  } catch (error) {
+    console.error(error);
+    toast('That was not saved. Try again.');
+    return false;
+  }
+}
+
 // ---- Sheets ----
 
 const openSheets = new Set();
