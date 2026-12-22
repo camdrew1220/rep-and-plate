@@ -125,7 +125,7 @@ export function liftChange(sessions, from, field = 'weight') {
   return base === latest ? null : latest[field] - base[field];
 }
 
-// ---- Workout calendar ----
+// ---- Calendar ----
 
 /** The first day of the month `count` months away from the month of `day`. */
 export function addMonths(day, count) {
@@ -134,12 +134,41 @@ export function addMonths(day, count) {
   return `${String(Math.floor(index / 12)).padStart(4, '0')}-${String((index % 12) + 1).padStart(2, '0')}-01`;
 }
 
-/** Cells for a month's calendar: null before the 1st, then { day, workouts }. */
-export function monthCells(month, workouts) {
+/**
+ * Everything logged, by day: { firstDay, on }. `on(day)` gives { day, food, water, sleep,
+ * weighIn, workouts, totals, targets, metGoals, isEmpty }. Only finished workouts count.
+ * `metGoals` is true when calories, protein and water all reached that day's targets.
+ */
+export function dayLogs({ food, water, sleep, weighIns, workouts, targets }) {
+  const finished = workouts.filter(isFinished).sort((a, b) => a.startedAt - b.startedAt);
+  const [foodOn, waterOn, sleepOn, weighInOn, workoutsOn] = [food, water, sleep, weighIns, finished]
+    .map((records) => groupBy(records, (record) => record.date));
+  const firstDay = [foodOn, waterOn, sleepOn, weighInOn, workoutsOn].flatMap((days) => [...days.keys()]).sort()[0] ?? null;
+  const on = (day) => {
+    const log = {
+      day,
+      food: foodOn.get(day) ?? [],
+      water: (waterOn.get(day) ?? []).toSorted((a, b) => a.createdAt - b.createdAt),
+      sleep: sleepOn.get(day)?.[0] ?? null,
+      weighIn: weighInOn.get(day)?.[0] ?? null,
+      workouts: workoutsOn.get(day) ?? [],
+      targets: targetsOn(targets, day),
+    };
+    const totals = { ...foodTotals(log.food), water: waterTotal(log.water) };
+    return {
+      ...log,
+      totals,
+      metGoals: ['calories', 'protein', 'water'].every((key) => totals[key] >= log.targets[key]),
+      isEmpty: !log.food.length && !log.water.length && !log.sleep && !log.weighIn && !log.workouts.length,
+    };
+  };
+  return { firstDay, on };
+}
+
+/** Cells for a month's calendar: null before the 1st, then `logOn(day)` for each day. */
+export function monthCells(month, logOn) {
   const first = addMonths(month, 0);
-  const byDay = groupBy(workouts.filter(isFinished), (workout) => workout.date);
-  const days = dayRange(first, addDays(addMonths(month, 1), -1));
-  return [...Array(weekday(first)).fill(null), ...days.map((day) => ({ day, workouts: byDay.get(day) ?? [] }))];
+  return [...Array(weekday(first)).fill(null), ...dayRange(first, addDays(addMonths(month, 1), -1)).map(logOn)];
 }
 
 /** One line for an exercise in a workout: "3 sets · top 135 lb × 8", "2.5 mi · 24 min". */

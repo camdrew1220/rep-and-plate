@@ -83,7 +83,7 @@ What was decided and why. Add new ones under your area.
 ## Progress
 
 - **One time range at the top drives the food, water, sleep, weight and lift numbers**, so they always describe the same days.
-  The calendar has its own month arrows. The choice lasts until the app is closed.
+  The calendar above it has its own month arrows. The choice lasts until the app is closed.
 - **Averages use only logged days, and leave out today** until it is over. Counting an empty or half-finished day as low intake
   would make the average look worse than it was. Sleep counts today, because the night is over.
 - **"Target hit" means reaching the target of that day or going over it.** For gaining weight, more is not a miss.
@@ -97,6 +97,12 @@ What was decided and why. Add new ones under your area.
 - **A lift's top weight is the heaviest finished set of the day. Its one-rep max is the best estimate from any set that day**,
   so a lighter set with more reps still shows as progress. Changes compare with the last session before the range.
 - **Only lifts have strength charts.** Bodyweight and cardio exercises show in the calendar's day details.
+- **The calendar covers everything logged, not only workouts, and is at the top of the tab**, because it is the way into any
+  earlier day and was hidden below all the charts. It stays on its month when you come back from editing a day.
+- **"All goals met" means the calorie, protein and water targets of that day**, the three with a daily target. Workouts have a
+  weekly target, so a rest day can still earn the mark. Sleep has no target.
+- **The mark is the app's logo, below the number.** Workout days have a shaded circle, so both can show on one day.
+- **A day opens as a read-only sheet with a link to edit it on Today**, so there is one place for changing logs.
 - **Sleep and body weight use the green accent**, because the other colors belong to calories, protein and water.
 - **"Log weight" opens the same weigh-in sheet as Today, over the charts.** Going through the Today tab left you there, and iOS
   shows the keypad only for a sheet opened straight from a tap.

@@ -36,6 +36,8 @@ export function sampleSnapshot(today, days = 100) {
       const [name, calories, protein] = foods[(i + t) % foods.length];
       data.food.push({ id: `food-${date}-${type}`, date, type, name, calories, protein, ...stamps(date, 8 + t * 4) });
     });
+    // A second snack on some days, so that some days reach every target and others don't.
+    if (i % 5 < 3) data.food.push({ id: `food-${date}-extra`, date, type: 'snack', name: 'Bagel with cream cheese', calories: 450, protein: 14, ...stamps(date, 21) });
     for (let n = 0; n < 4 + (i % 3); n++) data.water.push({ id: `water-${date}-${n}`, date, ounces: n % 2 ? 24 : 16, ...stamps(date, 9 + n * 2) });
     data.sleep.push({ date, hours: 6.5 + (i % 5) / 2, ...stamps(date, 8) });
     if (weekday(date) === 0) data.weighIns.push({ date, pounds: Math.round((150 + i * 0.07 + (i % 3) * 0.4) * 10) / 10, ...stamps(date, 8) });
