@@ -2,7 +2,7 @@
 // Every file is checked against its hash, so an update is never a mix of old and new.
 
 // BEGIN GENERATED (node tools/stamp-sw.mjs)
-const VERSION = 'f50706a0';
+const VERSION = '4ab16902';
 const FILES = {
   'index.html': 'sha256-Kbh0PxYOR3c81eLia+8GRYSAFI8Wc0ZS54KgGfhevgI=',
   'manifest.webmanifest': 'sha256-GCuiq2GLUOp9AipAKQKcLcIF8p68v4itY4ekm9uXaRo=',
@@ -24,7 +24,7 @@ const FILES = {
   'js/dates.js': 'sha256-qnfVpY8EOX053KIDgFUz+rSry1rVCoZZn62ynhb2XeI=',
   'js/db.js': 'sha256-LSGTWAkXFYnlSND5+tJass4PO3JvpAR140BBJTsEGc4=',
   'js/food.js': 'sha256-R3riZmzecsQcFgEYGp9iN4RMiHBlDHYlMwdRk2VRk58=',
-  'js/habits.js': 'sha256-k+sh6HltoFFY63cc7pTya6RbdNYND653hyCUv6vddGQ=',
+  'js/habits.js': 'sha256-mwEmM5EFS4JG7kAjwk/mBWvr2O+ye+Zc8ST2ZNtYyJU=',
   'js/icons.js': 'sha256-Vmhv3Wd2d5NjgHqUbEZU9AuC8GUyOkBkWzYfIuwUIyg=',
   'js/progress.js': 'sha256-tTLaIkxh3E4MgHIRq1zeh+U1droQiS6WKVQeO9+O94M=',
   'js/pwa.js': 'sha256-FF2r9dBciM0hmA3ncPQ47R2kW/1yCCZg9xbWwnfvwPQ=',
@@ -39,20 +39,20 @@ const FILES = {
   'js/views/food-history.js': 'sha256-oAPTBRqHbXH6ZCKtAw8X0vor4ZwgMPkoTC+rbhW/rFU=',
   'js/views/food-rows.js': 'sha256-oFiwuqGe9K+zs3h5zDBw4aBXR9/Oz2GpaTm4drOvbsc=',
   'js/views/food.js': 'sha256-6Un2Tx1tUY2yzqIjBOamT47U3z9GLeJ3Fuv2e8CjfOI=',
-  'js/views/progress-calendar.js': 'sha256-/5Pveeix1aDmjvgddCc1Puqf/YZmAJlK4Hdyl0suD9w=',
+  'js/views/progress-calendar.js': 'sha256-ewtyJL2mk4M+ag4KiE4RKGaL0BDGCIVJHuVQ4T6PYz0=',
   'js/views/progress-charts.js': 'sha256-hwTITnUYNxuLXatpv7tRkGIBzKHHAF0PS4a8bEjk9Dw=',
   'js/views/progress.js': 'sha256-kKp21DnbTuwZZ/OgVCX9k6JwRSkq1JcBhxXTToR9EgU=',
   'js/views/settings.js': 'sha256-TMlmZPvNwbzA2YunnY/oCPzXd6V3ni0AsmHg5jE08II=',
-  'js/views/today-sheets.js': 'sha256-SSBwi5z7AdacLKGZMu+R9Cdef3OdeQ8MUp5X0s6+gi0=',
-  'js/views/today.js': 'sha256-CIX426m2JzOhkfYs1strIjZCgyLRZWKuMdidw++K4e4=',
+  'js/views/today-sheets.js': 'sha256-6Yh3Z+Boceun5P2Z3PG+f5oQp1DN0il34Ya7QyjH4RQ=',
+  'js/views/today.js': 'sha256-zvPwSgLR3T9SDTnZjJDKn9+ke2oASs0TeeCD5zILYjI=',
   'js/views/weigh-in-sheet.js': 'sha256-NLm3SVDNrP0szOhXnzweg8R+EG1yXhf3LBwR1geVlYs=',
-  'js/views/workouts-history.js': 'sha256-fFjqPl+tle+ZnowBnXn6zfdvjnb1u4Q3lGtUzu5aeMA=',
+  'js/views/workouts-history.js': 'sha256-AVtDDkMuu5yXRC0tTFZ9g6jUYl3hFMaZmBpN3w3q8cU=',
   'js/views/workouts-library.js': 'sha256-07CxNvXaN792+kvB1EONgQ7ZctoZTCUZsk+rggImgps=',
-  'js/views/workouts-log.js': 'sha256-5wXws+W2dcKI3P4MZ/vUyrxhpw+sQCykzn3jPQkE+ns=',
+  'js/views/workouts-log.js': 'sha256-l0ewOOP5gou0sbdsIPaIRFGXTfkt7bKeyCxp5DuJ50g=',
   'js/views/workouts-shared.js': 'sha256-xUcB7IEL396N1zZ1iKsAfObEHkHhdOKxPM2cHQO3h60=',
-  'js/views/workouts.js': 'sha256-TeOTjOjy8FqePZiaGejQ+O4md76Gjn6l06DRSqyGnbQ=',
+  'js/views/workouts.js': 'sha256-Gs+detLMU+m/1Ss7MTMEj7kvBnckvd+L0OB6wnuLAew=',
   'js/workout-seed.js': 'sha256-1I7qYYziEZsDiHyAgS4m/X6ZKVYcbQFRcac47Vs5NLo=',
-  'js/workouts.js': 'sha256-yLO7K6q7jk9sJgTtPgwzkFhKV2CJvj/hzl1u4QNC/To=',
+  'js/workouts.js': 'sha256-GBZH1UWMgPVcpF/cUUMLa1f2KG3WYHlpUkBDg7IelxU=',
 };
 // END GENERATED
 

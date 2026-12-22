@@ -51,7 +51,10 @@ Sets by kind, each with `done` (true once ticked):
 Numbers may be null until a set is done. Only finished workouts (`isFinished` in js/totals.js) and only done sets count in
 streaks, records and charts. Personal records are worked out from the workouts, never stored.
 
-Two optional extras: `goal` on an exercise (the template's `reps` text), and `restEndsAt` on an unfinished workout (when the
+A workout logged after its day has `loggedLater: true`. Its `startedAt` is only for ordering (noon, or just after that day's other
+workouts), and `finishedAt` equals `startedAt` when no length was given. While unfinished, `minutes` holds the length typed in.
+
+Two more optional extras: `goal` on an exercise (the template's `reps` text), and `restEndsAt` on an unfinished workout (when the
 running rest timer ends).
 
 ## Settings

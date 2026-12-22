@@ -64,6 +64,12 @@ What was decided and why. Add new ones under your area.
 - **Exercises are removed from the library, never deleted**, because old workouts and templates still point to them. Adding
   the same name again brings it back. The kind can't change afterwards, since that would mix up its history.
 - **Cardio time is typed in minutes** (20.5), because the iPhone number keypad has no colon.
+- **A workout can be logged from any earlier day on Today** ("Log workout"), because that is where a missing one is noticed, and
+  the Progress calendar leads there too. It opens the normal logging screen without the clock, rest timer and celebrations,
+  and returns to that day.
+- **A workout logged later has no length unless one is typed**, since the time spent typing it in says nothing. The length of
+  any finished workout can be corrected under Edit.
+- **Last time, records and "Next up" go by the day a workout was done**, not when it was entered.
 
 ## Today and habits
 

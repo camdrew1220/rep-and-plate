@@ -1,12 +1,14 @@
 // The Workouts tab: its first page, and the addresses below it.
 //   /workouts                        start a workout, recent workouts
 //   /workouts/start/<templateId>     starts it ("next" picks the next one, "empty" has no template), or opens the one in progress
+//   /workouts/start/<templateId>?day=2026-12-20   logs one done on that earlier day
 //   /workouts/active                 the workout in progress
 //   /workouts/history[/<id>[/edit]]  finished workouts
 //   /workouts/exercises[/<id>]       the library
 //   /workouts/templates/<id>         the template editor
 
 import * as db from '../db.js';
+import { formatDay, isDayKey } from '../dates.js';
 import { navigate } from '../router.js';
 import { h, pageHeader, toast } from '../ui.js';
 import { icon } from '../icons.js';
@@ -20,7 +22,8 @@ import { buttonRow, linkRow, saved, section } from './workouts-shared.js';
 
 let starting = null; // so opening the address twice can't start two workouts
 
-async function start(id, today) {
+async function start(id, today, day) {
+  const loggedLater = isDayKey(day) && day < today;
   const [templates, exercises, workouts] = await Promise.all(['templates', 'exercises', 'workouts'].map((store) => db.getAll(store)));
   if (activeWorkout(workouts)) {
     toast('Finish or discard this workout first');
@@ -28,7 +31,7 @@ async function start(id, today) {
   }
   const template = id === 'next' ? nextTemplate(templates, workouts) : templates.find((item) => item.id === id) ?? null;
   if (!template && id !== 'empty') return '/workouts';
-  await db.put('workouts', newWorkout({ template, exercises, workouts, date: today, now: Date.now() }));
+  await db.put('workouts', newWorkout({ template, exercises, workouts, date: loggedLater ? day : today, now: Date.now(), loggedLater }));
   return '/workouts/active';
 }
 
@@ -49,7 +52,7 @@ async function mountHome(page, { today }) {
   if (active) {
     const { filled, blank } = openSets(active);
     const done = countSets(active);
-    top = hero('In progress', active.name, `${done} of ${plural(done + filled + blank, 'set')} done`, '#/workouts/active', 'Continue');
+    top = hero(active.loggedLater ? `Not finished · ${formatDay(active.date, today)}` : 'In progress', active.name, `${done} of ${plural(done + filled + blank, 'set')} done`, '#/workouts/active', 'Continue');
   } else if (next) {
     top = hero('Next up', next.name, listNames(next), startAddress(next), `Start ${next.name}`);
   }
@@ -79,7 +82,7 @@ export default {
     await saved();
     const leaveTo = (address) => navigate(address, { replace: true });
     if (place === 'start') {
-      starting ??= start(id, context.today).finally(() => (starting = null));
+      starting ??= start(id, context.today, context.query.get('day')).finally(() => (starting = null));
       return leaveTo(await starting);
     }
     if (place === 'active') {

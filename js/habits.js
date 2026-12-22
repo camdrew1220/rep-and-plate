@@ -68,7 +68,7 @@ export function nextTemplate(templates, workouts) {
   const known = new Set(ordered.map(({ id }) => id));
   const done = workouts
     .filter((workout) => isFinished(workout) && known.has(workout.templateId))
-    .sort((a, b) => a.startedAt - b.startedAt)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.startedAt - b.startedAt)
     .map(({ templateId }) => templateId);
   if (!done.length) return ordered[0] ?? null;
   const last = done.at(-1);
