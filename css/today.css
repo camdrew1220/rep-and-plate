@@ -67,6 +67,14 @@
 .today-summary { font-weight: 600; text-align: center; }
 .today-food-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
 
+@media (max-width: 359px) {
+  .today-rings { gap: var(--s3); }
+  .today-rings-side svg:not(.icon) { width: 48px; height: 48px; }
+  .today-ring-calories .today-ring-graphic > svg { width: 128px; height: 128px; }
+  .today-rings-side .today-ring { gap: var(--s2); }
+  .today-food-buttons .btn { padding: 0; }
+}
+
 /* ---- Water ---- */
 
 .today-water-head { display: flex; align-items: baseline; justify-content: space-between; }

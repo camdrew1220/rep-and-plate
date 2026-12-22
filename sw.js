@@ -2,7 +2,7 @@
 // Every file is checked against its hash, so an update is never a mix of old and new.
 
 // BEGIN GENERATED (node tools/stamp-sw.mjs)
-const VERSION = 'e9118988';
+const VERSION = 'd30b12f9';
 const FILES = {
   'index.html': 'sha256-Kbh0PxYOR3c81eLia+8GRYSAFI8Wc0ZS54KgGfhevgI=',
   'manifest.webmanifest': 'sha256-GCuiq2GLUOp9AipAKQKcLcIF8p68v4itY4ekm9uXaRo=',
@@ -11,7 +11,7 @@ const FILES = {
   'css/food.css': 'sha256-C3h5wuWmE2ftQ0J+B9IqvtxUlYqZ+7KQj3dbSfaHajw=',
   'css/progress.css': 'sha256-Hy/SUxdaLPlfY66sBL1mgcb3swKnwPsdLtN1EhwOwgk=',
   'css/settings.css': 'sha256-Ecdb9kPcpObVY3ZnKZEDXz3bOfaRyvJXj+bCxYUGmq4=',
-  'css/today.css': 'sha256-0MrV+UP5uZqLKt9KXVAkEJRbUM4zIIz7zqrCljVc6Bc=',
+  'css/today.css': 'sha256-PeHeet36K83rCSfQMf2fwDsBjSwyxJZ/6HlLippEfdk=',
   'css/workouts.css': 'sha256-gBmOSy7IXdJ59kBYSMknavU43+hmF367bsZB4j1bt5c=',
   'icons/apple-touch-icon.png': 'sha256-3/k0pP/kofzZmGrhsc03UuIgJCCjBf6R6vlSroJk9To=',
   'icons/favicon.png': 'sha256-V9t/G0Um04zisyJRy2MJNfA20iikLiexNGJ5IsqYhVU=',
@@ -34,7 +34,7 @@ const FILES = {
   'js/views/progress.js': 'sha256-MyEjqmYrjSPIsyXnR7RqdeFGxmkRUBMIgMdzyovIGeU=',
   'js/views/settings.js': 'sha256-Z1cUkLGySKa6aRYiistpB5b2MgLskUJe8h0c7xVh56I=',
   'js/views/today-sheets.js': 'sha256-0NlZUwG2963RT9jaukm+2Y07nifbtl4HIluyQzNFhL0=',
-  'js/views/today.js': 'sha256-QD4Xp7MjiJM065cosmcDjlZ8YF/VJ6E/LcJFwcSbUIM=',
+  'js/views/today.js': 'sha256-ACIJBr4/LBV3M9YbIJjVZO7gVXj//3C67Xi7jRI/WVs=',
   'js/views/weigh-in-sheet.js': 'sha256-0QSTGg20LKZe9/c2BiVntOiSPpZzPczvIJORdXuXeS0=',
   'js/views/workouts.js': 'sha256-8axF4JNgRVgiO6wgfVZplVXP6z/2SqyM0067foCO5w4=',
 };

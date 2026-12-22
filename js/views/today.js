@@ -42,9 +42,11 @@ function ring({ key, label, unit, size, width }) {
     h('span', { class: 'today-ring-check' }, icon('check', size / 3)));
   const element = h('div', { class: `today-ring today-ring-${key}`, role: 'img' }, graphic,
     h('div', { class: 'today-ring-text' }, h('strong', { class: 'small' }, label), value, goal));
+  // The round ends would close the last bit of the gap, so an unfinished ring stops just before it.
+  const almostFull = 1 - (1.5 * width) / (Math.PI * (size - width));
   const set = (total, target) => {
     const isHit = total >= target;
-    element.style.setProperty('--fill', Math.min(total / target, 1) * 100);
+    element.style.setProperty('--fill', (isHit ? 1 : Math.min(total / target, almostFull)) * 100);
     element.classList.toggle('is-empty', total <= 0);
     element.classList.toggle('is-hit', isHit);
     element.setAttribute('aria-label', `${label}: ${formatNumber(total)} of ${formatNumber(target)} ${unit}${isHit ? ', target hit' : ''}`);
@@ -117,7 +119,7 @@ function streakTiles({ food, water, workouts, targets }, today) {
     return h('div', { class: `card today-streak today-streak-${key} ${days ? '' : 'is-zero'}` },
       h('div', { class: 'today-streak-title' }, icon('flame', 20), h('span', {}, label)),
       h('p', {}, h('span', { class: 'number' }, formatNumber(days)), days === 1 ? ' day' : ' days'),
-      h('p', { class: 'muted small' }, hitToday ? 'Hit today' : days ? 'Hit today to keep it' : 'Hit today to start'));
+      h('p', { class: 'muted small' }, hitToday ? 'Done today' : 'Not yet today'));
   });
   const count = workoutsInWeek(workouts, today);
   const { weeklyWorkouts } = targetsOn(targets, today);

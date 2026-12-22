@@ -29,7 +29,7 @@ async function open(server, colorScheme, viewport = { width: 390, height: 844 })
 
 const shot = async (page, name) => {
   await page.waitForTimeout(800);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - screen.width);
   assert.ok(overflow <= 0, `${name} is wider than the screen`);
   await page.screenshot({ path: join(shots, `${name}.png`), fullPage: !name.includes('sheet') });
 };
