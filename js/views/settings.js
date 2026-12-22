@@ -6,7 +6,7 @@ import { WEEKDAYS, dayKey, formatDay } from '../dates.js';
 import { TARGET_LIMITS, suggestTargets } from '../targets.js';
 import { installedVersion, isInstalled } from '../pwa.js';
 import { navigate, refresh } from '../router.js';
-import { confirmSheet, formatNumber, h, numberInput, pageHeader, parseNumber, sheet, toast } from '../ui.js';
+import { confirmSheet, formatNumber, h, numberInput, pageHeader, parseNumber, sheet, toast, trySave } from '../ui.js';
 import { icon } from '../icons.js';
 
 const TARGETS = [
@@ -15,16 +15,6 @@ const TARGETS = [
   ['water', 'Water', 'oz'],
   ['weeklyWorkouts', 'Workouts', 'a week'],
 ];
-
-/** Runs a save and says so if it fails, instead of failing silently. */
-async function save(work) {
-  try {
-    await work();
-  } catch (error) {
-    console.error(error);
-    toast('That was not saved. Try again.');
-  }
-}
 
 const section = (title, rows, note) =>
   h('section', { class: 'section' }, h('h2', { class: 'section-title' }, title), h('div', { class: 'card list' }, rows),
@@ -40,7 +30,7 @@ const buttonRow = (iconName, label, onclick, extra = '') =>
 function targetsSection(targets) {
   return section('Targets', [
     TARGETS.map(([key, label, unit]) => numberRow(label, unit, {
-      value: targets[key], ...TARGET_LIMITS[key], onCommit: (value) => save(() => db.setTargets({ [key]: value })),
+      value: targets[key], ...TARGET_LIMITS[key], onCommit: (value) => trySave(() => db.setTargets({ [key]: value })),
     }, key === 'weeklyWorkouts' ? 'accent' : key)),
     buttonRow('weight', 'Suggest from my body weight', openHelper),
   ], 'Changes count from today on. Earlier days keep the targets they had.');
@@ -72,7 +62,7 @@ async function openHelper() {
       use,
     ],
   });
-  use.addEventListener('click', () => save(async () => {
+  use.addEventListener('click', () => trySave(async () => {
     await db.setTargets(suggestion);
     close();
     await refresh();
@@ -83,11 +73,11 @@ async function openHelper() {
 function loggingSection(settings) {
   return section('Logging', [
     numberRow('Water bottle size', 'oz', {
-      value: settings.bottleOunces, min: 1, max: 200, decimals: true, onCommit: (value) => save(() => db.setSetting('bottleOunces', value)),
+      value: settings.bottleOunces, min: 1, max: 200, decimals: true, onCommit: (value) => trySave(() => db.setSetting('bottleOunces', value)),
     }),
     h('label', { class: 'row' }, h('span', { class: 'row-label' }, 'Weigh-in day'),
       h('select', {
-        class: 'row-select', onchange: (event) => save(() => db.setSetting('weighInDay', Number(event.target.value))),
+        class: 'row-select', onchange: (event) => trySave(() => db.setSetting('weighInDay', Number(event.target.value))),
       }, WEEKDAYS.map((name, i) => h('option', { value: String(i), selected: i === settings.weighInDay }, name)))),
   ]);
 }
@@ -115,7 +105,7 @@ async function saveFile(name, text) {
   return true;
 }
 
-const exportBackup = () => save(async () => {
+const exportBackup = () => trySave(async () => {
   const now = Date.now();
   if (!(await saveFile(backupFileName(new Date(now)), buildBackup(await db.readEverything(), now)))) return;
   await db.setSetting('lastBackupAt', now);
@@ -142,7 +132,7 @@ async function importBackup(file) {
     danger: true,
   });
   if (!agreed) return;
-  await save(async () => {
+  await trySave(async () => {
     await db.replaceEverything(backup.snapshot);
     await refresh();
     toast('Backup restored');
@@ -176,7 +166,7 @@ async function deleteAll() {
     typeToConfirm: 'DELETE',
   });
   if (!agreed) return;
-  await save(async () => {
+  await trySave(async () => {
     await db.deleteEverything();
     navigate('/today');
     toast('All data deleted');
