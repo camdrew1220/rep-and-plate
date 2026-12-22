@@ -1,0 +1,3 @@
+/* The Settings tab. Prefix class names with "settings-". */
+
+.settings-version { margin-top: var(--s5); text-align: center; }
