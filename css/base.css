@@ -1,0 +1,120 @@
+/* Design basics: colors, type, spacing. Use these variables instead of raw values. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f3f5f2;
+  --card: #ffffff;
+  --inset: #eaeee9;       /* fields and controls inside a card */
+  --line: #dfe4de;
+  --text: #141815;
+  --muted: #5b655e;
+
+  --accent: #0b7a45;
+  --on-accent: #ffffff;
+  --accent-soft: #dcf0e4;
+  --danger: #c0302b;
+
+  /* One color per nutrient, everywhere. -soft is the empty part of a ring or bar. */
+  --calories: #d9560b;
+  --calories-soft: #fbe5d7;
+  --protein: #8a3ffc;
+  --protein-soft: #ece0ff;
+  --water: #0a78d1;
+  --water-soft: #d8eafa;
+
+  /* Spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --radius: 18px;
+  --radius-small: 12px;
+  --tap: 48px;            /* smallest height of anything tappable */
+
+  /* Type */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-number: ui-rounded, "SF Pro Rounded", var(--font);
+  --text-small: 0.8125rem;
+  --text-large: 1.25rem;
+  --text-title: 2rem;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tab-bar: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --keyboard: 0px;        /* set by js/ui.js */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d100e;
+    --card: #191d1a;
+    --inset: #262b27;
+    --line: #2c322e;
+    --text: #f1f4f1;
+    --muted: #9ea8a1;
+
+    --accent: #3ddc84;
+    --on-accent: #062313;
+    --accent-soft: #173524;
+    --danger: #ff7a73;
+
+    --calories: #ff8a45;
+    --calories-soft: #3a2417;
+    --protein: #b48cff;
+    --protein-soft: #2c2340;
+    --water: #4fb0ff;
+    --water-soft: #152c40;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--text);
+  font: 1.0625rem/1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.02em; }
+h2 { font-size: var(--text-large); line-height: 1.25; letter-spacing: -0.01em; }
+h3 { font-size: 1.0625rem; line-height: 1.3; }
+
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+button, a, label, select { touch-action: manipulation; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: default; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Text helpers */
+.muted { color: var(--muted); }
+.small { font-size: var(--text-small); }
+.number { font-family: var(--font-number); font-variant-numeric: tabular-nums; font-weight: 650; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

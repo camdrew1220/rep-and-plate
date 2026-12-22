@@ -1,0 +1,10 @@
+{
+  "name": "rep-and-plate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "stamp": "node tools/stamp-sw.mjs",
+    "check": "node tests/browser/check.mjs"
+  }
+}
