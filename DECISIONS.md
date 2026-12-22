@@ -60,3 +60,21 @@ What was decided and why. Add new ones under your area.
   edge are left to iOS.
 
 ## Progress
+
+- **One time range at the top drives the food, water, sleep, weight and lift numbers**, so they always describe the same days.
+  The calendar has its own month arrows. The choice lasts until the app is closed.
+- **Averages use only logged days, and leave out today** until it is over. Counting an empty or half-finished day as low intake
+  would make the average look worse than it was. Sleep counts today, because the night is over.
+- **"Target hit" means reaching the target of that day or going over it.** For gaining weight, more is not a miss.
+- **At 1 and 3 months the daily bars fade and weekly averages are drawn over them**, because single days say little there.
+  Weeks run Sunday to Saturday, as everywhere in the app.
+- **Body weight always shows at least 4 weeks**, since one week holds a single weigh-in.
+- **The weight trend is a straight line of best fit over the days shown**, from 3 weigh-ins up. It evens out daily swings and gives
+  a pace in pounds a week. The 4-week change is the plain difference between two weigh-ins, so it can be checked by hand:
+  the newest against the one closest to 4 weeks earlier (3 to 5 weeks).
+- **The weight axis covers at least 4 lb**, so normal swings don't look dramatic.
+- **A lift's top weight is the heaviest finished set of the day. Its one-rep max is the best estimate from any set that day**,
+  so a lighter set with more reps still shows as progress. Changes compare with the last session before the range.
+- **Only lifts have strength charts.** Bodyweight and cardio exercises show in the calendar's day details.
+- **Sleep and body weight use the green accent**, because the other colors belong to calories, protein and water.
+- **"Log weight" opens the Today tab's weigh-in sheet** (`#/today?weigh=1`), so there is one place to log it.
