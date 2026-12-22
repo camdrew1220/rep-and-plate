@@ -2,7 +2,7 @@
 // Every file is checked against its hash, so an update is never a mix of old and new.
 
 // BEGIN GENERATED (node tools/stamp-sw.mjs)
-const VERSION = '04f48e25';
+const VERSION = '818f2e67';
 const FILES = {
   'index.html': 'sha256-Kbh0PxYOR3c81eLia+8GRYSAFI8Wc0ZS54KgGfhevgI=',
   'manifest.webmanifest': 'sha256-GCuiq2GLUOp9AipAKQKcLcIF8p68v4itY4ekm9uXaRo=',
@@ -12,7 +12,7 @@ const FILES = {
   'css/progress.css': 'sha256-Hy/SUxdaLPlfY66sBL1mgcb3swKnwPsdLtN1EhwOwgk=',
   'css/settings.css': 'sha256-Ecdb9kPcpObVY3ZnKZEDXz3bOfaRyvJXj+bCxYUGmq4=',
   'css/today.css': 'sha256-4/oM4F/9nEFWAYWqfPtFLylqE7KGboBq+/EY5BLM1LQ=',
-  'css/workouts.css': 'sha256-gBmOSy7IXdJ59kBYSMknavU43+hmF367bsZB4j1bt5c=',
+  'css/workouts.css': 'sha256-iOq/kwTLY5OIVWxOqLi/IoJRpc4djcTMxU8uNVGSjuM=',
   'icons/apple-touch-icon.png': 'sha256-3/k0pP/kofzZmGrhsc03UuIgJCCjBf6R6vlSroJk9To=',
   'icons/favicon.png': 'sha256-V9t/G0Um04zisyJRy2MJNfA20iikLiexNGJ5IsqYhVU=',
   'icons/icon-192.png': 'sha256-+j/RUlgkNUzukPH5+/bTM+xdtrpJLXp3WBHLPFpLHI0=',
@@ -21,9 +21,10 @@ const FILES = {
   'js/app.js': 'sha256-f5Owby0OC+IUw2f2tQ24PTI2qw+5Co/bF2knjLP9Fz8=',
   'js/backup.js': 'sha256-XYbGHHmBPmp72G/cxX0DWAgD+CDoqTz8H4ibQYEGnHQ=',
   'js/dates.js': 'sha256-qnfVpY8EOX053KIDgFUz+rSry1rVCoZZn62ynhb2XeI=',
-  'js/db.js': 'sha256-6EN6XQ2s6Brgf43Bj/HoqewNPRZrIlHg+AhuhDr0VGs=',
-  'js/icons.js': 'sha256-5sa86zXJvYDxCRgdGAgJ4YfoZZ1iS+qmUy6yeuQ6Vho=',
+  'js/db.js': 'sha256-LSGTWAkXFYnlSND5+tJass4PO3JvpAR140BBJTsEGc4=',
+  'js/icons.js': 'sha256-Vmhv3Wd2d5NjgHqUbEZU9AuC8GUyOkBkWzYfIuwUIyg=',
   'js/pwa.js': 'sha256-Gjrs9NaK3ITDR1RV9tiFk+9aZtO9QAzOmowAxiayywE=',
+  'js/rest-timer.js': 'sha256-z2XmlnbgaHoyG5RanxNbW5UJDYaP+nwT/CVCLj33Kdg=',
   'js/router.js': 'sha256-D0Ufi90zAPcV/NoSA/0Ah7/hzj93vDFsQA3sfma0cYQ=',
   'js/schema.js': 'sha256-JFet8vqFhE7ciGWFkY0FBz3oMXLuUk4/XkqoPbHpFiE=',
   'js/targets.js': 'sha256-Uqcnq4w9xJ3COh4VgzH71swlf8I1GdHwMmfhUgLUQnA=',
@@ -33,7 +34,13 @@ const FILES = {
   'js/views/progress.js': 'sha256-MyEjqmYrjSPIsyXnR7RqdeFGxmkRUBMIgMdzyovIGeU=',
   'js/views/settings.js': 'sha256-IUAHRFsg4EmsOqaU2yqgb30upkHe/1y0imhbhYpNaV8=',
   'js/views/today.js': 'sha256-bda86APOloxdoBAC2NAMzydZ2ykfUd9tGrQiBL5cb7M=',
-  'js/views/workouts.js': 'sha256-8axF4JNgRVgiO6wgfVZplVXP6z/2SqyM0067foCO5w4=',
+  'js/views/workouts-history.js': 'sha256-XM+o8jb1NE1mezVMOwfeAGaGs8pu3QkVnv1t5DzZuXI=',
+  'js/views/workouts-library.js': 'sha256-HESZ5b18XSZr8k4TDaAA+cSuPxGpOfNvgJBUXRTiWfU=',
+  'js/views/workouts-log.js': 'sha256-4Y/aCWBkNa6N2+RxvKWKRuMcS9GtQ8adWFT/DS44S1g=',
+  'js/views/workouts-shared.js': 'sha256-qhlhUMyrJeW+5Y4fNTnAJb7d+w80BijgI+SqUEr/lhU=',
+  'js/views/workouts.js': 'sha256-mUAM+RwtP7qesIQTJp5ebw3GPQoSATLV0XM0if0STPs=',
+  'js/workout-seed.js': 'sha256-1I7qYYziEZsDiHyAgS4m/X6ZKVYcbQFRcac47Vs5NLo=',
+  'js/workouts.js': 'sha256-ZiSqSKzLb+fgJJXPaMbtIL43NAx7HOr/dT9a8GTp01I=',
 };
 // END GENERATED
 

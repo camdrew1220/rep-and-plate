@@ -3,6 +3,7 @@
 import { FORMAT_VERSION, SETTING_DEFAULTS, STORES, STORE_NAMES, cleanRecord, migrateSnapshot, stampRecord } from './schema.js';
 import { DEFAULT_TARGETS, targetsOn } from './targets.js';
 import { dayKey } from './dates.js';
+import { seedRecords } from './workout-seed.js';
 
 const DB_NAME = 'rep-and-plate';
 let connection = null;
@@ -156,9 +157,24 @@ export async function setTargets(patch) {
 
 // ---- Everything at once ----
 
+/** Adds built-in exercises and templates this phone has not had yet, in one step with the note that it has them. */
+async function addBuiltIns(seenVersion) {
+  const [exercises, templates] = await Promise.all([getAll('exercises'), getAll('templates')]);
+  const seed = seedRecords(seenVersion, { exercises, templates });
+  if (!seed) return;
+  const now = Date.now();
+  const stores = Object.keys(seed);
+  await run(stores, 'readwrite', (tx) => {
+    for (const store of stores) {
+      for (const record of seed[store]) tx.objectStore(store).put(cleanRecord(store, stampRecord(store, record, now, makeId)));
+    }
+  });
+}
+
 /** Call once at launch, before any screen reads data. */
 export async function initialise() {
-  const { installedAt } = await getSettings();
+  const { installedAt, seedVersion } = await getSettings();
+  await addBuiltIns(seedVersion);
   if (installedAt != null) return;
   const targets = await getAll('targets');
   if (!targets.length) await put('targets', { ...DEFAULT_TARGETS, date: dayKey() });
