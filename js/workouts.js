@@ -16,14 +16,6 @@ export const activeWorkout = (workouts) => workouts.filter((workout) => !isFinis
 
 export const sortTemplates = (templates) => [...templates].sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
 
-/** The template after the one done most recently, so Push leads to Pull, then Legs, and so on. */
-export function nextTemplate(templates, workouts) {
-  const sorted = sortTemplates(templates);
-  const ids = sorted.map(({ id }) => id);
-  const last = finishedNewestFirst(workouts).find(({ templateId }) => ids.includes(templateId));
-  return sorted[last ? (ids.indexOf(last.templateId) + 1) % sorted.length : 0] ?? null;
-}
-
 // ---- Sets ----
 
 export const doneSets = (entry) => entry.sets.filter((set) => set.done);

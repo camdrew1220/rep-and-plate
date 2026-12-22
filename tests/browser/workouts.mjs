@@ -16,6 +16,7 @@ const step = (name) => console.log(`✓ ${name}`);
 async function checkWorkouts(colorScheme) {
   const { browser, context, errors } = await openBrowser({ colorScheme });
   const page = await context.newPage();
+  page.setDefaultTimeout(12000);
   const shot = async (name) => {
     await page.waitForTimeout(350);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -63,6 +64,9 @@ async function checkWorkouts(colorScheme) {
   await page.goto(`${server.url}#/workouts/start/pull`);
   await heading('Push');
   assert.equal((await workouts()).length, 1, 'only one workout at a time');
+  await page.goto(`${server.url}#/today`);
+  await page.getByText('Continue').tap(); // from the Today tab
+  await heading('Push');
   await page.goto(`${server.url}#/workouts`);
   await page.getByText('Continue').waitFor();
   await shot('home-active');
@@ -168,7 +172,7 @@ async function checkWorkouts(colorScheme) {
   await heading('History');
   await shot('history');
   await page.goto(`${server.url}#/workouts`);
-  await page.getByText('Start Pull').waitFor();
+  await page.getByText('Start Push').waitFor(); // both so far were Push, so the pattern repeats
   await shot('home');
   await page.goto(`${server.url}#/workouts/exercises`);
   await heading('Exercises');

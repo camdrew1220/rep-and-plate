@@ -1,1 +1,49 @@
 /* The Food tab. Prefix class names with "food-". */
+
+/* ---- Day ---- */
+
+.food-day { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+.food-day .icon-btn { background: var(--card); }
+.food-day-name { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--tap); padding: 0 var(--s4); }
+.food-day-name .icon { color: var(--accent); }
+/* Invisible, but it takes the tap and opens the phone's own date picker. */
+.food-day-name input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.food-day-name:focus-within { outline: 3px solid var(--accent); border-radius: var(--radius-small); }
+
+.food-summary { display: grid; gap: var(--s4); }
+.food-summary-line { display: flex; justify-content: space-between; margin-bottom: var(--s2); }
+
+.food-add { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s3); }
+
+.food-group-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin: 0 var(--s1) var(--s2); }
+.food-group-head .icon-btn { margin-right: calc(-1 * var(--s1)); }
+
+.food-row:active, .food-suggestions .row:active { background: var(--inset); }
+.food-row .row-label > .small { display: block; }
+.food-row-numbers { display: grid; justify-items: end; white-space: nowrap; }
+
+.page-food .empty { padding-top: 8vh; }
+
+/* ---- Add and edit sheet ---- */
+
+.food-form { display: grid; gap: var(--s4); min-width: 0; }
+.food-form .segmented button { padding: 0 2px; }
+.food-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.food-date { min-width: 0; text-align: left; }
+.food-date::-webkit-date-and-time-value { text-align: left; }
+.food-suggestions { margin-top: calc(-1 * var(--s2)); }
+.food-suggestions .row:active { background: color-mix(in srgb, var(--muted) 20%, transparent); }
+.food-suggestion-numbers { white-space: nowrap; }
+.food-error, .food-delete { color: var(--danger); }
+
+/* ---- History ---- */
+
+.food-history-header { justify-content: flex-start; gap: 0; margin-left: calc(-1 * var(--s3)); }
+.food-filters { display: grid; gap: var(--s3); }
+.food-filters .segmented button { padding: 0 2px; font-size: var(--text-small); }
+.food-search { position: relative; }
+.food-search .icon { position: absolute; left: var(--s3); top: 14px; color: var(--muted); pointer-events: none; }
+.food-search .input { padding-left: 42px; }
+.food-search .input, .food-filters .segmented { background: var(--card); }
+.food-filters .segmented button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.food-more { margin-top: var(--s4); background: var(--card); color: var(--accent); }

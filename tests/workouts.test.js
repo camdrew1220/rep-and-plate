@@ -4,7 +4,7 @@ import { cleanRecord, stampRecord } from '../js/schema.js';
 import { SEED_EXERCISES, SEED_TEMPLATES, SEED_VERSION, seedRecords } from '../js/workout-seed.js';
 import {
   activeWorkout, completeSet, copySet, exerciseHistory, finishWorkout, formatClock, formatMinutes, formatSets, hintFor, lastTime, newEntry,
-  newRecords, newWorkout, nextTemplate, openSets, recordSummary, recordsIn, summaryLine,
+  newRecords, newWorkout, openSets, recordSummary, recordsIn, summaryLine,
 } from '../js/workouts.js';
 
 const lift = (...sets) => ({ exerciseId: 'bench', name: 'Bench', kind: 'lift', sets: sets.map(([weight, reps, done = true]) => ({ weight, reps, done })) });
@@ -104,15 +104,6 @@ test('records in a workout compare with everything before each set', () => {
   assert.deepEqual(current.exercises[0].sets.map((set) => records.has(set)), [true, true, false]);
   assert.equal(records.size, 2, 'nothing for a first-ever exercise');
   assert.deepEqual(recordSummary(current, history).map(({ label }) => label), ['Heaviest weight: 145 lb', 'Best estimated one-rep max: 184 lb']);
-});
-
-test('the next template follows the last one done', () => {
-  const templates = [{ id: 'b', order: 1 }, { id: 'a', order: 0 }, { id: 'c', order: 2 }];
-  const did = (date, templateId) => workout(date, [], { templateId });
-  assert.equal(nextTemplate(templates, []).id, 'a');
-  assert.equal(nextTemplate(templates, [did('2026-01-02', 'b'), did('2026-01-01', 'a'), did('2026-01-03', null)]).id, 'c');
-  assert.equal(nextTemplate(templates, [did('2026-01-02', 'c')]).id, 'a');
-  assert.equal(nextTemplate([], []), null);
 });
 
 test('wording', () => {

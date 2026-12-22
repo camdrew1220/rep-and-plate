@@ -1,1 +1,115 @@
 /* The Today tab. Prefix class names with "today-". */
+
+.today-header { margin-inline: calc(var(--s2) * -1); }
+.today-header .icon-btn:disabled { opacity: 0.25; }
+.today-date { position: relative; flex: 1; min-width: 0; text-align: center; }
+.today-date h1 { font-size: 1.75rem; }
+.today-date p { display: flex; align-items: center; justify-content: center; gap: var(--s1); }
+/* The real date field covers the title, unseen, so a tap opens the phone's picker. */
+.today-date-picker { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
+.today-date:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-small); }
+.today-date:has(.today-date-picker:not(:focus-visible)) { outline: none; }
+
+.page-today > div + div:not(:empty), .page-today > .card + div:not(:empty) { margin-top: var(--s3); }
+.page-today > div:empty { display: none; }
+.today-stack { display: grid; gap: var(--s3); }
+.today-sub { display: block; }
+
+.today-notice { display: flex; align-items: center; gap: var(--s3); padding-block: var(--s3); }
+.today-notice p { flex: 1; }
+.today-notice > .icon { color: var(--accent); }
+.today-notice .btn { min-height: 40px; }
+.today-notice .btn:not(.btn-primary) { background: var(--card); }
+
+/* ---- Rings ---- */
+
+.today-rings { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.today-rings-side { display: grid; gap: var(--s4); flex: 1; max-width: 160px; }
+.today-ring { --fill: 0; display: flex; align-items: center; gap: var(--s3); }
+.today-ring-graphic { position: relative; flex: none; display: grid; }
+.today-ring svg { grid-area: 1 / 1; }
+.today-ring-graphic > svg { transform: rotate(-90deg); }
+.today-ring circle { fill: none; }
+.today-ring-track { stroke: var(--ring-soft); }
+.today-ring-fill {
+  stroke: var(--ring);
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--fill));
+  transition: stroke-dashoffset 0.7s var(--ease);
+  animation: today-ring-in 0.7s var(--ease);
+}
+@keyframes today-ring-in { from { stroke-dashoffset: 100; } }
+.today-ring.is-empty .today-ring-fill { visibility: hidden; } /* a round cap would show as a dot */
+.today-ring-check {
+  grid-area: 1 / 1;
+  place-self: center;
+  display: grid;
+  color: var(--ring);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s, transform 0.4s var(--ease);
+}
+.today-ring.is-hit .today-ring-check { opacity: 1; transform: none; }
+.today-ring-text { display: grid; line-height: 1.2; white-space: nowrap; }
+.today-ring-text strong { color: var(--ring); }
+.today-ring-text .number { font-size: 1.375rem; }
+.today-ring-calories { --ring: var(--calories); --ring-soft: var(--calories-soft); display: grid; }
+.today-ring-protein { --ring: var(--protein); --ring-soft: var(--protein-soft); }
+.today-ring-water { --ring: var(--water); --ring-soft: var(--water-soft); }
+/* The large ring has its text in the middle, and its check above the text. */
+.today-ring-calories > * { grid-area: 1 / 1; place-self: center; }
+.today-ring-calories .today-ring-text { justify-items: center; }
+.today-ring-calories .today-ring-text .number { font-size: 1.875rem; }
+.today-ring-calories .today-ring-check { place-self: start center; margin-top: 18px; }
+.today-ring-calories .today-ring-check .icon { width: 22px; height: 22px; }
+
+.today-summary { display: flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 40px; color: inherit; font-weight: 600; text-decoration: none; }
+.today-summary .icon { color: var(--muted); }
+.today-food-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+
+@media (max-width: 359px) {
+  .today-rings { gap: var(--s3); }
+  .today-rings-side svg:not(.icon) { width: 48px; height: 48px; }
+  .today-ring-calories .today-ring-graphic > svg { width: 128px; height: 128px; }
+  .today-rings-side .today-ring { gap: var(--s2); }
+  .today-food-buttons .btn { padding: 0; }
+}
+
+/* ---- Water ---- */
+
+.today-water-head { display: flex; align-items: baseline; justify-content: space-between; }
+.today-water-buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s2); }
+.today-water-buttons .btn { flex-direction: column; gap: 0; min-height: 60px; padding: 0; background: var(--water-soft); color: var(--water); }
+
+/* ---- Workout ---- */
+
+.today-link { color: inherit; text-decoration: none; }
+.today-link:active { background: var(--inset); }
+.today-link > .icon { color: var(--muted); }
+.today-done { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.today-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.today-chips .btn { flex: 1 1 auto; min-height: 44px; }
+
+/* ---- Streaks ---- */
+
+.today-streaks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.today-streaks .card { margin: 0; }
+.today-streak { --tone: var(--accent); }
+.today-streak-calories { --tone: var(--calories); }
+.today-streak-protein { --tone: var(--protein); }
+.today-streak-water { --tone: var(--water); }
+.today-streak-title { display: flex; align-items: center; gap: var(--s1); font-weight: 600; }
+.today-streak-title .icon { color: var(--tone); }
+.today-streak.is-zero .icon { color: var(--muted); }
+.today-streak .number { font-size: 1.75rem; }
+
+/* ---- Sheets ---- */
+
+.today-form { display: grid; gap: var(--s4); }
+.today-big-input { min-height: 64px; font-family: var(--font-number); font-size: 2rem; font-weight: 650; text-align: center; }
+.today-hours { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+.today-hours .btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.today-inline-form { display: flex; gap: var(--s2); }
+.today-inline-form .input { flex: 1; min-width: 0; }
+.today-error { color: var(--danger); font-size: 0.9375rem; font-weight: 550; }
