@@ -2,7 +2,7 @@
 // Every file is checked against its hash, so an update is never a mix of old and new.
 
 // BEGIN GENERATED (node tools/stamp-sw.mjs)
-const VERSION = '818f2e67';
+const VERSION = 'abb3f0d1';
 const FILES = {
   'index.html': 'sha256-Kbh0PxYOR3c81eLia+8GRYSAFI8Wc0ZS54KgGfhevgI=',
   'manifest.webmanifest': 'sha256-GCuiq2GLUOp9AipAKQKcLcIF8p68v4itY4ekm9uXaRo=',
@@ -36,7 +36,7 @@ const FILES = {
   'js/views/today.js': 'sha256-bda86APOloxdoBAC2NAMzydZ2ykfUd9tGrQiBL5cb7M=',
   'js/views/workouts-history.js': 'sha256-XM+o8jb1NE1mezVMOwfeAGaGs8pu3QkVnv1t5DzZuXI=',
   'js/views/workouts-library.js': 'sha256-HESZ5b18XSZr8k4TDaAA+cSuPxGpOfNvgJBUXRTiWfU=',
-  'js/views/workouts-log.js': 'sha256-4Y/aCWBkNa6N2+RxvKWKRuMcS9GtQ8adWFT/DS44S1g=',
+  'js/views/workouts-log.js': 'sha256-hHc5dM7KEijihfE+cgceVElSrkRY0/Fup+xuOBBwKzs=',
   'js/views/workouts-shared.js': 'sha256-qhlhUMyrJeW+5Y4fNTnAJb7d+w80BijgI+SqUEr/lhU=',
   'js/views/workouts.js': 'sha256-mUAM+RwtP7qesIQTJp5ebw3GPQoSATLV0XM0if0STPs=',
   'js/workout-seed.js': 'sha256-1I7qYYziEZsDiHyAgS4m/X6ZKVYcbQFRcac47Vs5NLo=',

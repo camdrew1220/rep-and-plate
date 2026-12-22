@@ -32,6 +32,27 @@ What was decided and why. Add new ones under your area.
 
 ## Workouts
 
+- **Built-ins are added in `db.initialise()`**, so Today can offer a quick start before the Workouts tab is ever opened. Raise
+  `SEED_VERSION` in js/workout-seed.js to add more; ones already edited or deleted are left alone.
+- **Empty fields show last time's numbers in grey, and ticking the set accepts them.** Repeating a workout is one tap per
+  set. If the weight changes, later sets suggest the new weight.
+- **"Add set" copies the set above it.**
+- **Ticking a set starts the rest timer**, except for cardio and the last open set. It keeps running on other tabs, and its
+  end time is saved in the workout so a reload doesn't lose it.
+- **The rest timer uses sound, and the screen stays on while logging.** iPhones give web apps no vibration and pause them
+  when the phone is locked, so a locked phone can't sound. It tells you when you return.
+- **One workout in progress at a time.** Starting another opens the one in progress.
+- **Only ticked sets are kept when finishing.** Sets with numbers typed in but not ticked are asked about, because forgetting
+  the tick is easy.
+- **A workout forgotten for over 45 minutes ends at its last change**, so its length stays believable.
+- **Records:** heaviest weight, most reps at a weight done before, and best estimated one-rep max for lifts; the same without
+  the one-rep max for bodyweight; longest time and distance for cardio. The first time is a starting point, not a record,
+  and more reps don't count if more were already done with a heavier weight.
+- **"Next up" is the template after the last one done**, in list order. It fits both push/pull/legs and upper/lower.
+- **Exercises are removed from the library, never deleted**, because old workouts and templates still point to them. Adding
+  the same name again brings it back. The kind can't change afterwards, since that would mix up its history.
+- **Cardio time is typed in minutes** (20.5), because the iPhone number keypad has no colon.
+
 ## Today and habits
 
 ## Progress

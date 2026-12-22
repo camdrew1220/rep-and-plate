@@ -58,7 +58,7 @@ export async function mountWorkout(page, workout, { today }) {
       lifted > 0 && stat(lifted.toLocaleString('en-US'), 'Pounds lifted')),
     records.length > 0 && h('div', { class: 'card notice workouts-records' }, icon('trophy', 26),
       h('div', {}, h('h2', {}, records.length === 1 ? 'New record' : 'New records'),
-        records.map(({ name, label }) => h('p', {}, h('strong', {}, name), ` ${label}`)))),
+        records.map(({ name, label }) => h('p', {}, h('strong', {}, name), label)))),
     section('Exercises', h('div', { class: 'card list' }, workout.exercises.filter(({ sets }) => sets.some(({ done }) => done)).map((entry) =>
       linkRow(`/workouts/exercises/${encodeURIComponent(entry.exerciseId)}`, entry.name, formatSets(entry.kind, entry.sets.filter(({ done }) => done)))))),
     workout.notes && section('Notes', h('p', { class: 'card workouts-notes' }, workout.notes)),

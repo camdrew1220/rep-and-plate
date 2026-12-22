@@ -2,9 +2,9 @@
 
 /* ---- Headers, rows, forms ---- */
 
-.workouts-header { justify-content: flex-start; margin-left: calc(-1 * var(--s3)); gap: var(--s1); margin-bottom: 0; }
+.workouts-header { justify-content: flex-start; margin-left: calc(-1 * var(--s3)); gap: var(--s1); margin-bottom: var(--s2); }
 .workouts-header h1 { flex: 1; min-width: 0; font-size: 1.625rem; overflow-wrap: anywhere; }
-.workouts-status { margin: 0 var(--s1) var(--s4); font-variant-numeric: tabular-nums; }
+.workouts-status { margin: calc(-1 * var(--s2)) var(--s1) var(--s4); font-variant-numeric: tabular-nums; }
 .workouts-link { color: var(--text); text-decoration: none; }
 .workouts-link:active { background: var(--inset); }
 .workouts-link > .icon { color: var(--muted); }
@@ -14,6 +14,7 @@
 .workouts-form { display: grid; gap: var(--s4); }
 .workouts-form textarea { resize: vertical; }
 .workouts-form input[type="date"] { min-width: 0; text-align: left; }
+.workouts-title-field { margin-bottom: var(--s3); }
 .workouts-name { background: var(--card); }
 .workouts-notes { white-space: pre-wrap; overflow-wrap: anywhere; }
 .workouts-add { margin-top: var(--s3); background: var(--accent-soft); color: var(--accent); }
@@ -32,9 +33,20 @@
 /* ---- Logging ---- */
 
 .workouts-log { padding-bottom: calc(var(--tab-bar) + var(--safe-bottom) + 96px); }
-.workouts-entry { padding: var(--s3); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--s3)); }
+/* Stays in view, so Finish is always one tap away. */
+.workouts-log .workouts-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  margin-top: calc(-1 * (env(safe-area-inset-top, 0px) + var(--s4)));
+  margin-right: calc(-1 * var(--s4));
+  padding: calc(env(safe-area-inset-top, 0px) + var(--s2)) var(--s4) var(--s2) 0;
+  background: var(--bg);
+}
+.workouts-entry { padding: var(--s3); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 72px); }
 .workouts-entries > .card + .card { margin-top: var(--s3); }
 .workouts-entry-head { display: flex; align-items: flex-start; gap: var(--s2); padding-left: var(--s1); }
+.workouts-entry-head .icon-btn .icon { stroke-width: 3; }
 .workouts-entry-head .icon-btn { margin: -8px -4px 0 0; }
 .workouts-set {
   display: grid;
@@ -159,6 +171,7 @@ body:has(.workouts-rest) > .toast { bottom: calc(var(--tab-bar) + var(--safe-bot
 .workouts-stat .number { font-size: 1.375rem; }
 .workouts-records { display: flex; gap: var(--s3); margin-top: var(--s3); }
 .workouts-records > .icon { color: var(--accent); }
+.workouts-records strong { display: block; }
 .workouts-records p { margin-top: var(--s1); }
 .workouts-browser { display: grid; gap: var(--s3); }
 .page .workouts-browser > .input { background: var(--card); }

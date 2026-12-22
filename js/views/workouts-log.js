@@ -121,7 +121,8 @@ export async function mountLog(page, workout, { today, signal }) {
         row.classList.toggle('is-done', set.done);
         tick.setAttribute('aria-pressed', String(set.done));
         const isRecord = records.has(set);
-        number.replaceChildren(isRecord ? icon('trophy', 20) : String(i + 1));
+        // Only when it changes, or the trophy would pop again on every edit.
+        if (!number.firstChild || isRecord !== number.classList.contains('is-record')) number.replaceChildren(isRecord ? icon('trophy', 20) : String(i + 1));
         number.classList.toggle('is-record', isRecord);
         if (isRecord) number.title = records.get(set).map(({ label }) => label).join(', ');
         else number.removeAttribute('title');

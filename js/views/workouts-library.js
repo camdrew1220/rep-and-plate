@@ -131,7 +131,7 @@ export async function mountTemplate(page, id) {
 
   page.append(
     subHeader(template.name, '/workouts', h('a', { class: 'btn btn-primary', href: `#/workouts/start/${encodeURIComponent(id)}` }, 'Start')),
-    h('label', { class: 'field workouts-status' }, h('span', {}, 'Template name'), h('input', {
+    h('label', { class: 'field workouts-title-field' }, h('span', {}, 'Template name'), h('input', {
       class: 'input workouts-name', type: 'text', autocomplete: 'off', value: template.name,
       onchange: (event) => {
         template.name = event.target.value.trim() || template.name;
