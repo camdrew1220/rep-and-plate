@@ -2,16 +2,16 @@
 // Every file is checked against its hash, so an update is never a mix of old and new.
 
 // BEGIN GENERATED (node tools/stamp-sw.mjs)
-const VERSION = 'd30b12f9';
+const VERSION = '686d536c';
 const FILES = {
   'index.html': 'sha256-Kbh0PxYOR3c81eLia+8GRYSAFI8Wc0ZS54KgGfhevgI=',
   'manifest.webmanifest': 'sha256-GCuiq2GLUOp9AipAKQKcLcIF8p68v4itY4ekm9uXaRo=',
   'css/base.css': 'sha256-h7rtUN2Sxi/Fg9Z19H3fgm76NO+TyMHuZr90DtvZ4pY=',
   'css/components.css': 'sha256-FukHm7eqkqGPvNytIX93MAEbGRzVP0EsBZWXdYK6TZ4=',
-  'css/food.css': 'sha256-C3h5wuWmE2ftQ0J+B9IqvtxUlYqZ+7KQj3dbSfaHajw=',
+  'css/food.css': 'sha256-VGcxBej169H87VTEwNZ26wW37u/CgbF2j3hud900G3I=',
   'css/progress.css': 'sha256-Hy/SUxdaLPlfY66sBL1mgcb3swKnwPsdLtN1EhwOwgk=',
   'css/settings.css': 'sha256-Ecdb9kPcpObVY3ZnKZEDXz3bOfaRyvJXj+bCxYUGmq4=',
-  'css/today.css': 'sha256-PeHeet36K83rCSfQMf2fwDsBjSwyxJZ/6HlLippEfdk=',
+  'css/today.css': 'sha256-IvPGVl878kGaP7MrniwnWxLTrqYJZhGhmNyeZUxZrPk=',
   'css/workouts.css': 'sha256-gBmOSy7IXdJ59kBYSMknavU43+hmF367bsZB4j1bt5c=',
   'icons/apple-touch-icon.png': 'sha256-3/k0pP/kofzZmGrhsc03UuIgJCCjBf6R6vlSroJk9To=',
   'icons/favicon.png': 'sha256-V9t/G0Um04zisyJRy2MJNfA20iikLiexNGJ5IsqYhVU=',
@@ -22,6 +22,7 @@ const FILES = {
   'js/backup.js': 'sha256-XYbGHHmBPmp72G/cxX0DWAgD+CDoqTz8H4ibQYEGnHQ=',
   'js/dates.js': 'sha256-qnfVpY8EOX053KIDgFUz+rSry1rVCoZZn62ynhb2XeI=',
   'js/db.js': 'sha256-6EN6XQ2s6Brgf43Bj/HoqewNPRZrIlHg+AhuhDr0VGs=',
+  'js/food.js': 'sha256-R3riZmzecsQcFgEYGp9iN4RMiHBlDHYlMwdRk2VRk58=',
   'js/habits.js': 'sha256-k+sh6HltoFFY63cc7pTya6RbdNYND653hyCUv6vddGQ=',
   'js/icons.js': 'sha256-5sa86zXJvYDxCRgdGAgJ4YfoZZ1iS+qmUy6yeuQ6Vho=',
   'js/pwa.js': 'sha256-Gjrs9NaK3ITDR1RV9tiFk+9aZtO9QAzOmowAxiayywE=',
@@ -30,12 +31,15 @@ const FILES = {
   'js/targets.js': 'sha256-Uqcnq4w9xJ3COh4VgzH71swlf8I1GdHwMmfhUgLUQnA=',
   'js/totals.js': 'sha256-SovtKH1MF66YoJmHUysHLT1i1/CA+MCTb8ZDF7dHfeE=',
   'js/ui.js': 'sha256-WhqkxIvPn9A3o6dnjLWuxNrHl9FLif0V6SOBgaTsxy4=',
-  'js/views/food.js': 'sha256-oiICxbo4TJ2FvKZlnDeqIETE1GG7PFLaL3vQq6xMuVg=',
+  'js/views/food-entry.js': 'sha256-jg1FwslREzCcrBrMWISwQ2+qD3OAj82Pj9vkaQM9Cm4=',
+  'js/views/food-history.js': 'sha256-hlrd8Fs5p2f4aspWhNbNsju1YPvVkQTH/XH8PogbokQ=',
+  'js/views/food-rows.js': 'sha256-oFiwuqGe9K+zs3h5zDBw4aBXR9/Oz2GpaTm4drOvbsc=',
+  'js/views/food.js': 'sha256-6Un2Tx1tUY2yzqIjBOamT47U3z9GLeJ3Fuv2e8CjfOI=',
   'js/views/progress.js': 'sha256-MyEjqmYrjSPIsyXnR7RqdeFGxmkRUBMIgMdzyovIGeU=',
   'js/views/settings.js': 'sha256-Z1cUkLGySKa6aRYiistpB5b2MgLskUJe8h0c7xVh56I=',
-  'js/views/today-sheets.js': 'sha256-0NlZUwG2963RT9jaukm+2Y07nifbtl4HIluyQzNFhL0=',
-  'js/views/today.js': 'sha256-ACIJBr4/LBV3M9YbIJjVZO7gVXj//3C67Xi7jRI/WVs=',
-  'js/views/weigh-in-sheet.js': 'sha256-0QSTGg20LKZe9/c2BiVntOiSPpZzPczvIJORdXuXeS0=',
+  'js/views/today-sheets.js': 'sha256-SSBwi5z7AdacLKGZMu+R9Cdef3OdeQ8MUp5X0s6+gi0=',
+  'js/views/today.js': 'sha256-bILYpb++Lnmrqzo4zjM3qKpLdUqTQFSj0zSADJwnOKQ=',
+  'js/views/weigh-in-sheet.js': 'sha256-NLm3SVDNrP0szOhXnzweg8R+EG1yXhf3LBwR1geVlYs=',
   'js/views/workouts.js': 'sha256-8axF4JNgRVgiO6wgfVZplVXP6z/2SqyM0067foCO5w4=',
 };
 // END GENERATED

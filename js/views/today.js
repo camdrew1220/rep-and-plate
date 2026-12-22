@@ -10,6 +10,7 @@ import { navigate } from '../router.js';
 import { targetsOn } from '../targets.js';
 import { isFinished } from '../totals.js';
 import { formatNumber, h, toast, trySave } from '../ui.js';
+import { openAddFood } from './food-entry.js';
 import { openSleep, openWater } from './today-sheets.js';
 import { openWeighIn } from './weigh-in-sheet.js';
 
@@ -162,12 +163,17 @@ export default {
       protein: ring({ key: 'protein', label: 'Protein', unit: 'g', size: 64, width: 8 }),
       water: ring({ key: 'water', label: 'Water', unit: 'oz', size: 64, width: 8 }),
     };
-    const summary = h('p', { class: 'today-summary' });
+    const summaryText = h('span');
+    const summary = h('a', { class: 'today-summary', href: isToday ? '#/food' : `#/food?day=${day}` }, summaryText, icon('forward', 16));
     const [nudge, waterCard, bodyCard, workout, streaks, backup] = Array.from({ length: 6 }, () => h('div'));
 
     const weigh = () => openWeighIn({
       day, entry: data.weighIns.find(({ date }) => date === day), previous: weighInBefore(data.weighIns, addDays(day, -1)),
     });
+    // Opened here and not through the Food tab's address, because iOS shows the keyboard only straight from a tap.
+    const addFood = (type, label) => h('button', {
+      type: 'button', class: 'btn', onclick: () => openAddFood({ type, date: day, dayEntries: data.food.filter(({ date }) => date === day) }),
+    }, icon('plus', 20), label);
     const addWater = async (ounces) => {
       let log;
       if (!(await trySave(async () => (log = await db.put('water', { date: day, ounces }))))) return;
@@ -179,7 +185,7 @@ export default {
       const totals = dailyTotals(data.food, data.water)(day);
       const targets = targetsOn(data.targets, day);
       for (const key of Object.keys(rings)) rings[key].set(totals[key], targets[key]);
-      summary.textContent = remainingText(totals, targets, !isToday);
+      summaryText.textContent = remainingText(totals, targets, !isToday);
 
       nudge.replaceChildren(...(isToday && weighInIsDue(weighIns, settings.weighInDay, today)
         ? [notice('weight', "It's weigh-in day.", h('button', { type: 'button', class: 'btn btn-primary', onclick: weigh }, 'Log weight'))] : []));
@@ -233,8 +239,7 @@ export default {
         h('div', { class: 'today-rings' }, rings.calories.element, h('div', { class: 'today-rings-side' }, rings.protein.element, rings.water.element)),
         summary,
         h('div', { class: 'today-food-buttons' },
-          h('a', { class: 'btn', href: `#/food?day=${day}&add=meal` }, icon('plus', 20), 'Add meal'),
-          h('a', { class: 'btn', href: `#/food?day=${day}&add=snack` }, icon('plus', 20), 'Add snack'))),
+          addFood('meal', 'Add meal'), addFood('snack', 'Add snack'))),
       waterCard, bodyCard, section('Workout', workout), streaks, backup);
 
     if (query.has('weigh')) {

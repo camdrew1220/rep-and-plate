@@ -12,7 +12,7 @@ Read DATA.md before touching stored data, and DECISIONS.md for why things are th
   file list and version into sw.js. Without it phones never get the change, and a test fails.
 - `node tests/browser/check.mjs [folder]`: shell, settings, backup, offline and update checks in headless Chromium at
   390×844, with screenshots. `tests/browser/harness.mjs` has the pieces for checking other screens.
-- `node tests/browser/today.mjs [folder]`: the same kind of check for the Today tab.
+- `node tests/browser/food.mjs [folder]` and `node tests/browser/today.mjs [folder]`: the same kind of check for those tabs.
 - `node tools/make-icons.mjs`: redraws the icons.
 - To run the app: `python3 -m http.server` here, then open http://localhost:8000/. Offline caching is off on localhost
   unless the address has `?sw`.
@@ -21,8 +21,9 @@ Read DATA.md before touching stored data, and DECISIONS.md for why things are th
 
 - `js/views/<tab>.js`, `css/<tab>.css`: one screen each (today, food, workouts, progress, settings). Large screens can add
   more files beside them.
-- `js/<area>.js`: logic with no browser APIs, tested in `tests/<area>.test.js`. Now: dates, targets, totals, schema, backup,
+- `js/<area>.js`: logic with no browser APIs, tested in `tests/<area>.test.js`. Now: dates, targets, totals, schema, backup, food,
   habits (streaks, nudges, next workout).
+- `js/views/food-entry.js`: `openAddFood({ type, date })` opens the add form over any screen.
 - `js/db.js`: the only file that uses IndexedDB. `js/schema.js`: record rules and migrations.
 - `js/ui.js` (elements, number inputs, sheets, toasts), `js/router.js`, `js/icons.js`, `js/pwa.js`, `js/app.js` (startup).
 - `css/base.css` (variables, type), `css/components.css` (cards, rows, buttons, fields, sheets, bars).

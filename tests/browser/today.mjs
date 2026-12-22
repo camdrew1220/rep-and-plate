@@ -66,7 +66,7 @@ async function checkLogging(server) {
   await page.getByRole('button', { name: /Sleep/ }).tap();
   await page.getByLabel('Other hours').fill('4.25');
   await page.keyboard.press('Enter');
-  await page.locator('.toast', { hasText: 'half hours' }).waitFor();
+  await page.locator('.today-error', { hasText: 'half hours' }).waitFor();
   await page.getByLabel('Other hours').fill('4.5');
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: /Sleep last night 4.5 h/ }).waitFor();
@@ -77,7 +77,7 @@ async function checkLogging(server) {
   await page.getByRole('button', { name: 'Log weight' }).tap();
   await page.getByLabel(/Weight in pounds/).fill('15');
   await page.keyboard.press('Enter');
-  await page.locator('.toast', { hasText: 'from 50 to 700' }).waitFor();
+  await page.locator('.today-error', { hasText: 'from 50 to 700' }).waitFor();
   await page.getByLabel(/Weight in pounds/).fill('151.25');
   await shot(page, 'light-sheet-weight');
   await page.keyboard.press('Enter');
@@ -99,6 +99,12 @@ async function checkLogging(server) {
   await page.getByText('Calorie and protein targets hit').waitFor();
   assert.match(await ring(page, 'calories'), /2,880 of 2,800 cal, target hit/);
   await page.locator('.today-streak-calories', { hasText: '1 day' }).waitFor();
+  await page.getByRole('button', { name: 'Add snack' }).tap();
+  await page.getByPlaceholder('What did you eat?').fill('Sample bar');
+  await page.getByLabel(/Calories/).last().fill('120');
+  await page.getByLabel(/Protein/).last().fill('5');
+  await page.locator('dialog button[type=submit]').tap();
+  await page.locator('.today-ring-calories[aria-label^="Calories: 3,000 of"]').waitFor();
   step('rings, what is left and streaks follow each save');
   assert.deepEqual(errors, []);
   await browser.close();

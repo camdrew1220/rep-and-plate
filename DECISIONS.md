@@ -30,6 +30,18 @@ What was decided and why. Add new ones under your area.
 
 ## Food
 
+- **Suggestions show each name once, with the numbers from the last time**, so a corrected number replaces the old one. They
+  are ranked by how well the name matches, then by how often and how recently it was eaten, with a boost for the same type.
+  They show before anything is typed, so a usual food takes three taps: Add, the food, Add.
+- **Add meal picks the type itself**: by the clock today (lunch from 11 AM, dinner from 4 PM), and the first missing meal on an
+  earlier day. The + beside a group adds to that group.
+- **Calories are required, blank protein counts as 0**, because many foods have none.
+- **Delete works at once and offers Undo**, instead of asking first.
+- **Errors show inside the sheet**, because the iPhone keyboard would cover a toast.
+- **No future days.** The app records what was eaten.
+- **`add=meal` and `add=snack` in a Food address open the form.** Prefer calling `openAddFood` from a tap: iOS only shows the
+  keyboard for a field focused directly by a tap.
+
 ## Workouts
 
 ## Today and habits

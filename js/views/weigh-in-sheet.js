@@ -15,11 +15,13 @@ export function openWeighIn({ day, entry = null, previous = null, onSaved }) {
   const input = numberInput({
     value: entry?.pounds ?? null, decimals: true, placeholder: previous ? String(previous.pounds) : '0', class: 'input today-big-input',
   });
+  const error = h('p', { class: 'today-error', role: 'alert', hidden: true }, `Enter a weight from ${LIMITS.min} to ${LIMITS.max} pounds.`);
+  input.addEventListener('input', () => (error.hidden = true));
   const save = async (event) => {
     event.preventDefault();
     const pounds = parseNumber(input.value);
     if (pounds == null || pounds < LIMITS.min || pounds > LIMITS.max) {
-      toast(`Enter a weight from ${LIMITS.min} to ${LIMITS.max} pounds`);
+      error.hidden = false;
       input.focus();
       return;
     }
@@ -39,6 +41,7 @@ export function openWeighIn({ day, entry = null, previous = null, onSaved }) {
     focus: input,
     body: h('form', { class: 'today-form', novalidate: true, onsubmit: save },
       h('label', { class: 'field' }, h('span', {}, `Weight in pounds, ${formatDay(day)}`), input),
+      error,
       previous && h('p', { class: 'muted small' }, `Last: ${formatNumber(previous.pounds)} lb, ${formatDay(previous.date)}`),
       h('button', { type: 'submit', class: 'btn btn-primary btn-block' }, 'Save'),
       entry && h('button', { type: 'button', class: 'btn btn-block row-danger', onclick: remove }, 'Delete weigh-in')),
