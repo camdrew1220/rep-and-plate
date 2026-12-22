@@ -88,7 +88,7 @@
 .row-input + .row-unit { width: 3.4em; }
 .row-button { color: var(--accent); font-weight: 550; }
 .row-button:active { background: var(--inset); }
-.row-danger { color: var(--danger); }
+.row-danger.row-danger { color: var(--danger); } /* twice, to win over button colors */
 .row .row-input {
   width: 5.5em;
   min-height: 40px;

@@ -2,12 +2,12 @@
 // Every file is checked against its hash, so an update is never a mix of old and new.
 
 // BEGIN GENERATED (node tools/stamp-sw.mjs)
-const VERSION = '5012f84a';
+const VERSION = 'c264cb44';
 const FILES = {
   'index.html': 'sha256-Kbh0PxYOR3c81eLia+8GRYSAFI8Wc0ZS54KgGfhevgI=',
   'manifest.webmanifest': 'sha256-GCuiq2GLUOp9AipAKQKcLcIF8p68v4itY4ekm9uXaRo=',
   'css/base.css': 'sha256-7KzPgmrxR8jqlX7atJxCt0WQu8uIvYKtWprQwrY1Kds=',
-  'css/components.css': 'sha256-lPfGybAo2WT4ygeLhgc17vDZJwillDqaZeFFXxzuupo=',
+  'css/components.css': 'sha256-YkMprhTCsuTL0fmZZryVx2WyQXUCOgNieRxM/JG+Oe4=',
   'css/food.css': 'sha256-c1/B4rcvZaXyvK1rBRK682bxVSjvvNyt5lWC/3RoAZQ=',
   'css/progress.css': 'sha256-+J0PCER+HUMGFH+pQSLuToY7blhRuqYaqbTFZ4q4lPw=',
   'css/settings.css': 'sha256-Ecdb9kPcpObVY3ZnKZEDXz3bOfaRyvJXj+bCxYUGmq4=',
@@ -43,11 +43,11 @@ const FILES = {
   'js/views/progress.js': 'sha256-E2aYjqXnev3q08YN2ofEsAxW5Ty3bhGaw7zjn3qv7D4=',
   'js/views/settings.js': 'sha256-TMlmZPvNwbzA2YunnY/oCPzXd6V3ni0AsmHg5jE08II=',
   'js/views/today-sheets.js': 'sha256-SSBwi5z7AdacLKGZMu+R9Cdef3OdeQ8MUp5X0s6+gi0=',
-  'js/views/today.js': 'sha256-uv6Q0WhKvDeUqajwjiY62U8ftNw2HOpjGn8yr1P26oI=',
+  'js/views/today.js': 'sha256-CIX426m2JzOhkfYs1strIjZCgyLRZWKuMdidw++K4e4=',
   'js/views/weigh-in-sheet.js': 'sha256-NLm3SVDNrP0szOhXnzweg8R+EG1yXhf3LBwR1geVlYs=',
   'js/views/workouts-history.js': 'sha256-fFjqPl+tle+ZnowBnXn6zfdvjnb1u4Q3lGtUzu5aeMA=',
   'js/views/workouts-library.js': 'sha256-07CxNvXaN792+kvB1EONgQ7ZctoZTCUZsk+rggImgps=',
-  'js/views/workouts-log.js': 'sha256-QtzXDDpZBTzGs8YXQctCeq/NkLG9oZ+soHnWEy55YRg=',
+  'js/views/workouts-log.js': 'sha256-5wXws+W2dcKI3P4MZ/vUyrxhpw+sQCykzn3jPQkE+ns=',
   'js/views/workouts-shared.js': 'sha256-xUcB7IEL396N1zZ1iKsAfObEHkHhdOKxPM2cHQO3h60=',
   'js/views/workouts.js': 'sha256-TeOTjOjy8FqePZiaGejQ+O4md76Gjn6l06DRSqyGnbQ=',
   'js/workout-seed.js': 'sha256-1I7qYYziEZsDiHyAgS4m/X6ZKVYcbQFRcac47Vs5NLo=',

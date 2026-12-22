@@ -13,6 +13,7 @@ Read DATA.md before touching stored data, and DECISIONS.md for why things are th
 - `node tests/browser/check.mjs [folder]`: shell, settings, backup, offline and update checks in headless Chromium at
   390×844, with screenshots. `tests/browser/harness.mjs` has the pieces for checking other screens.
 - `node tests/browser/<tab>.mjs [folder]` (food, workouts, today, progress): the same kind of check for those tabs.
+- `node tests/browser/days.mjs [folder]`: uses all tabs together for eight simulated days, mostly offline, then restores a backup.
 - `node tools/make-icons.mjs`: redraws the icons.
 - To run the app: `python3 -m http.server` here, then open http://localhost:8000/. Offline caching is off on localhost
   unless the address has `?sw`.
@@ -27,13 +28,13 @@ Read DATA.md before touching stored data, and DECISIONS.md for why things are th
 - `js/workouts.js` (logic) and `js/workout-seed.js` (built-in exercises and templates); `js/rest-timer.js` (browser). Addresses are
   listed at the top of js/views/workouts.js.
 - `js/db.js`: the only file that uses IndexedDB. `js/schema.js`: record rules and migrations.
-- `js/ui.js` (elements, number inputs, sheets, toasts), `js/router.js`, `js/icons.js`, `js/pwa.js`, `js/app.js` (startup).
+- `js/ui.js` (elements, headers, number inputs, sheets, toasts), `js/router.js`, `js/icons.js`, `js/pwa.js`, `js/app.js` (startup).
 - `css/base.css` (variables, type), `css/components.css` (cards, rows, buttons, fields, sheets, bars).
 - `tests/sample-data.js`: made-up data. Never put real-looking personal data anywhere else.
 
 ## Conventions
 
-- A view is `{ id, title, mount(page, { path, query, today, signal }) }`. `mount` may be async and fills `page` before it is
+- A view is `{ id, title, mount(page, { path, query, from, today, signal }) }`. `mount` may be async and fills `page` before it is
   on screen, so it can't measure sizes there. Addresses look like `#/food/history?type=dinner`; `path` is `['history']`.
 - Pass `signal` to `db.onChange` and `addEventListener` so they stop when the page is left.
 - Build DOM with `h()`. Never put stored text into innerHTML.

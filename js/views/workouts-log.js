@@ -382,6 +382,7 @@ export async function mountLog(page, workout, { today, signal }) {
   stayAwake();
   signal.addEventListener('abort', () => {
     clearInterval(ticking);
+    document.querySelector('.workouts-cheer')?.remove();
     lock?.release().catch(() => {});
   });
 }

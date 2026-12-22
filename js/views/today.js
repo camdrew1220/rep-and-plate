@@ -236,7 +236,7 @@ export default {
 
     draw();
     const install = isToday && needsInstall() &&
-      notice('download', 'Add the app to your home screen before you start. It keeps its own data.', h('a', { class: 'btn', href: '#/settings' }, 'How'));
+      notice('download', 'Add this app to your home screen first.', h('a', { class: 'btn', href: '#/settings' }, 'How'));
     page.append(...[dayHeader(day, today), install, nudge,
       h('div', { class: 'card today-stack' },
         h('div', { class: 'today-rings' }, rings.calories.element, h('div', { class: 'today-rings-side' }, rings.protein.element, rings.water.element)),
