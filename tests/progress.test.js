@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { dateTicks, fitTrend, niceScale } from '../js/charts.js';
 import { addDays } from '../js/dates.js';
 import {
-  addMonths, dailyRows, describeExercise, fourWeekChange, liftChange, liftHistory, monthCells, summarize, weeklyAverages, weightPoints,
+  addMonths, dailyRows, dayLogs, describeExercise, fourWeekChange, liftChange, liftHistory, monthCells, summarize, weeklyAverages, weightPoints,
 } from '../js/progress.js';
 import { sampleSnapshot } from './sample-data.js';
 
@@ -94,14 +94,36 @@ test('lift change compares with where the range began', () => {
 });
 
 test('the calendar lines days up under their weekday', () => {
-  const cells = monthCells('2026-12-22', [workout('2026-12-01', []), workout('2026-12-01', []), workout('2026-12-02', [], null)]);
+  const cells = monthCells('2026-12-22', (day) => day);
   assert.equal(cells.length, 2 + 31); // December 2026 starts on a Tuesday
-  assert.equal(cells[2].day, '2026-12-01');
-  assert.equal(cells[2].workouts.length, 2);
-  assert.equal(cells[3].workouts.length, 0);
+  assert.equal(cells[1], null);
+  assert.equal(cells[2], '2026-12-01');
+  assert.equal(cells.at(-1), '2026-12-31');
   assert.equal(addMonths('2026-01-31', -1), '2025-12-01');
   assert.equal(addMonths('2026-12-31', 1), '2027-01-01');
   assert.equal(addMonths('2026-01-31', -25), '2023-12-01');
+});
+
+test('a day in the calendar holds everything logged on it', () => {
+  const target = (date, calories) => ({ date, calories, protein: 100, water: 80, weeklyWorkouts: 4 });
+  const logs = dayLogs({
+    food: [food('2026-12-01', 1500, 60), food('2026-12-01', 500, 40), food('2026-12-02', 2000, 100), food('2026-12-03', 2000, 100)],
+    water: [{ date: '2026-12-01', ounces: 80 }, { date: '2026-12-02', ounces: 79 }, { date: '2026-12-03', ounces: 90 }],
+    sleep: [{ date: '2026-12-01', hours: 7.5 }],
+    weighIns: [{ date: '2026-11-29', pounds: 150 }],
+    workouts: [workout('2026-12-01', []), workout('2026-12-01', []), workout('2026-12-04', [], null)],
+    targets: [target('2026-11-01', 2000), target('2026-12-03', 2500)],
+  });
+  assert.equal(logs.firstDay, '2026-11-29');
+  const first = logs.on('2026-12-01');
+  assert.deepEqual(first.totals, { calories: 2000, protein: 100, water: 80 });
+  assert.deepEqual([first.food.length, first.sleep.hours, first.weighIn, first.workouts.length], [2, 7.5, null, 2]);
+  assert.equal(first.metGoals, true);
+  assert.equal(logs.on('2026-12-02').metGoals, false); // 1 oz short
+  assert.equal(logs.on('2026-12-03').metGoals, false); // the target was raised that day
+  assert.equal(logs.on('2026-11-29').weighIn.pounds, 150);
+  assert.equal(logs.on('2026-12-04').isEmpty, true); // still in progress
+  assert.equal(dayLogs({ food: [], water: [], sleep: [], weighIns: [], workouts: [], targets: [] }).firstDay, null);
 });
 
 test('exercises are described by kind', () => {

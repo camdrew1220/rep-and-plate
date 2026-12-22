@@ -72,17 +72,36 @@
 .progress-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-bottom: var(--s4); }
 .progress-tiles h3 { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-small); }
 
-/* ---- Workout calendar ---- */
+/* ---- Calendar ---- */
 
+.progress-calendar { margin-bottom: var(--s4); }
+.progress-calendar h2 { font-size: 1.0625rem; }
 .progress-month-head { display: flex; align-items: center; justify-content: space-between; margin: calc(var(--s2) * -1) calc(var(--s2) * -1) var(--s2); text-align: center; }
 .progress-month { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
 .progress-weekday { height: 24px; color: var(--muted); font-size: var(--text-small); }
-.progress-cell { display: grid; place-items: center; width: 100%; height: 44px; }
-.progress-day { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-variant-numeric: tabular-nums; }
+.progress-cell { display: grid; justify-items: center; align-content: start; gap: 2px; width: 100%; height: 58px; padding-top: 2px; }
+.progress-day { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-variant-numeric: tabular-nums; }
 .progress-day[aria-current] { box-shadow: inset 0 0 0 2px var(--accent); font-weight: 700; }
-.progress-worked .progress-day { background: var(--accent); color: var(--on-accent); font-weight: 650; }
-.progress-worked .progress-day[aria-current] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
-.progress-worked:active .progress-day { transform: scale(0.92); }
-.progress-exercises { margin: var(--s2) 0 0; padding: 0; list-style: none; }
-.progress-exercises li { padding: var(--s2) 0; border-top: 1px solid var(--line); }
-.progress-exercises .small { display: block; }
+.progress-worked .progress-day { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.progress-future { opacity: 0.4; }
+button.progress-cell:active .progress-day { transform: scale(0.92); }
+.progress-mark { display: grid; place-items: center; height: 18px; }
+.progress-logged { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+.progress-key-worked { width: 14px; height: 14px; border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.progress-calendar .progress-legend { justify-content: center; }
+.progress-logo { flex: none; }
+.progress-logo circle { fill: var(--accent); }
+.progress-logo path { fill: none; stroke: var(--on-accent); stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---- Everything logged on a day ---- */
+
+.progress-met { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--radius-small); background: var(--accent-soft); font-weight: 650; }
+.progress-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+.progress-goal > span { display: flex; align-items: center; gap: 4px; }
+.progress-goal > .number { font-size: 1.375rem; line-height: 1.3; }
+.progress-goal .meter { height: 6px; margin-top: var(--s2); }
+.progress-goal-hit { display: inline-flex; color: var(--accent); }
+.progress-log-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin: 0 var(--s1) var(--s2); }
+.progress-log-value { flex: none; text-align: right; }
+.progress-log-value .small, .progress-exercise .small { display: block; }
+.progress-log-workouts h3 { margin: 0 var(--s1) var(--s2); }

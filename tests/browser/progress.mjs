@@ -50,12 +50,30 @@ for (const colorScheme of ['light', 'dark']) {
   await page.locator('h1', { hasText: /^Progress$/ }).waitFor();
   assert.equal(await page.getByRole('button', { name: '3 months' }).getAttribute('aria-pressed'), 'true');
 
+  // The calendar: any past day opens with all its logs, and days with every goal met carry the logo.
   await page.getByRole('button', { name: 'Previous month' }).tap();
-  await page.locator('.progress-worked').first().tap();
-  await page.locator('dialog', { hasText: 'top' }).waitFor();
+  const month = await page.locator('.progress-month-head h2').innerText();
+  await page.locator('.progress-calendar').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: join(shots, `${colorScheme}-progress-calendar.png`) });
+  assert.ok(await page.locator('.progress-all-met').count() > 0, 'some days met every goal');
+  assert.ok(await page.locator('button.progress-cell:not(.progress-all-met)').count() > 0, 'and some did not');
+  await page.locator('.progress-all-met.progress-worked').first().tap();
+  const sheet = page.locator('dialog');
+  for (const text of ['All goals met', 'Breakfast', 'Dinner', 'Snacks', 'Water', 'Sleep', 'Sample bench press']) await sheet.getByText(text).first().waitFor();
   await page.waitForTimeout(350);
   await page.screenshot({ path: join(shots, `${colorScheme}-progress-day.png`) });
+  await sheet.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+  await page.screenshot({ path: join(shots, `${colorScheme}-progress-day-end.png`) });
+  await sheet.getByRole('link', { name: 'Edit this day' }).tap();
+  await page.locator('.page-today').waitFor();
+  assert.match(page.url(), /#\/today\?day=/);
+  await page.goBack();
+  await page.locator('.page-progress').waitFor();
+  assert.equal(await page.locator('.progress-month-head h2').innerText(), month, 'the calendar stays on its month');
+  await page.locator('button.progress-cell:not(.progress-all-met)').first().tap();
+  assert.equal(await sheet.getByText('All goals met').count(), 0);
   await page.getByRole('button', { name: 'Close' }).tap();
+  await sheet.waitFor({ state: 'detached' });
 
   // The first day of use: one meal, one weigh-in, one finished lift.
   await page.evaluate(async () => {

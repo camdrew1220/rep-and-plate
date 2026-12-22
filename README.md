@@ -22,7 +22,8 @@ Do this before you start logging. The home screen app keeps its own data, separa
   History can be filtered by type and searched by name.
 - **Workouts:** Push, Pull, Legs, Upper and Lower templates to use or change, plus your own. It logs lifts, bodyweight exercises
   and cardio, shows what you did last time, times your rests and marks personal records.
-- **Progress:** charts of food, water, sleep, body weight and each lift, weekly averages and a calendar of workout days.
+- **Progress:** a calendar where each day opens with everything logged on it, marked with the app's logo when the calorie, protein
+  and water targets were all hit. Below it, charts of food, water, sleep, body weight and each lift, and weekly averages.
 - **Settings:** targets, bottle size, weigh-in day and backups.
 
 ## Backups

@@ -1,4 +1,4 @@
-// The Progress tab: charts, weekly averages, lifts and the workout calendar.
+// The Progress tab: the calendar, charts, weekly averages and lifts.
 // #/progress/lift/<exercise id> shows one lift.
 
 import { fitTrend, lastDays } from '../charts.js';
@@ -7,10 +7,11 @@ import { addDays, dayToDate, formatDay, startOfWeek } from '../dates.js';
 import { weighInBefore } from '../habits.js';
 import { icon } from '../icons.js';
 import {
-  RANGE_DAYS, addMonths, dailyRows, describeExercise, fourWeekChange, liftChange, liftHistory, monthCells, summarize, weeklyAverages, weightPoints,
+  RANGE_DAYS, dailyRows, fourWeekChange, liftChange, liftHistory, summarize, weeklyAverages, weightPoints,
 } from '../progress.js';
-import { emptyState, formatNumber, h, pageHeader, segmented, sheet, subHeader } from '../ui.js';
+import { emptyState, formatNumber, h, pageHeader, segmented, subHeader } from '../ui.js';
 import { refresh } from '../router.js';
+import { calendarCard } from './progress-calendar.js';
 import { bars, dayChart, dots, legend, levels, line, toSpans } from './progress-charts.js';
 import { openWeighIn } from './weigh-in-sheet.js';
 
@@ -232,66 +233,12 @@ function liftPage(page, lift, today) {
   draw();
 }
 
-// ---- Workout calendar ----
-
-function openDay(day, workouts, today) {
-  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
-  sheet({
-    title: formatDay(day, today),
-    body: workouts.map(({ name, startedAt, finishedAt, exercises, notes }) => h('section', {},
-      h('h3', {}, name),
-      h('p', { class: 'small muted' }, `${time.format(startedAt)} · ${formatNumber(Math.max(1, Math.round((finishedAt - startedAt) / 60000)))} min`),
-      h('ul', { class: 'progress-exercises' }, exercises.map((exercise) =>
-        h('li', {}, exercise.name, h('span', { class: 'small muted' }, describeExercise(exercise))))),
-      notes && h('p', { class: 'muted' }, notes))),
-  });
-}
-
-function calendarCard(workouts, today) {
-  const days = workouts.map((workout) => workout.date).sort();
-  const firstMonth = addMonths(days[0] && days[0] < today ? days[0] : today, 0);
-  const lastMonth = addMonths(today, 0);
-  let month = lastMonth;
-  const title = h('h3', { 'aria-live': 'polite' });
-  const total = h('p', { class: 'small muted' });
-  const grid = h('div', { class: 'progress-month' });
-  const step = (name, label, count) => h('button', { type: 'button', class: 'icon-btn', 'aria-label': label, onclick: () => { month = addMonths(month, count); draw(); } }, icon(name));
-  const previous = step('back', 'Previous month', -1);
-  const next = step('forward', 'Next month', 1);
-  function draw() {
-    const cells = monthCells(month, workouts);
-    const count = cells.reduce((sum, cell) => sum + (cell?.workouts.length ?? 0), 0);
-    title.textContent = dayToDate(month).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-    total.textContent = count ? `${count} ${count === 1 ? 'workout' : 'workouts'}` : 'No workouts';
-    previous.disabled = month <= firstMonth;
-    next.disabled = month >= lastMonth;
-    grid.replaceChildren(
-      ...['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((letter) => h('span', { class: 'progress-weekday', 'aria-hidden': 'true' }, letter)),
-      ...cells.map((cell) => {
-        if (!cell) return h('span', {});
-        const number = h('span', { class: 'progress-day', 'aria-current': cell.day === today ? 'date' : null }, Number(cell.day.slice(8)));
-        if (!cell.workouts.length) return h('span', { class: 'progress-cell' }, number);
-        return h('button', {
-          type: 'button', class: 'progress-cell progress-worked',
-          'aria-label': `${formatDay(cell.day, today)}: ${cell.workouts.map((workout) => workout.name).join(', ')}`,
-          onclick: () => openDay(cell.day, cell.workouts, today),
-        }, number);
-      }));
-  }
-  draw();
-  return h('section', { class: 'section' },
-    h('h2', { class: 'section-title' }, 'Workout days'),
-    h('div', { class: 'card' }, h('div', { class: 'progress-month-head' }, previous, h('div', {}, title, total), next), grid));
-}
-
 // ---- The page ----
 
 async function overview(page, today, signal) {
   const start = startOfWeek(lastDays(today, RANGE_DAYS.quarter).from);
-  const [food, water, sleep, targets, weighIns, workouts, exercises] = await Promise.all([
-    ...['food', 'water', 'sleep'].map((store) => db.getRange(store, start, today)),
-    ...['targets', 'weighIns', 'workouts', 'exercises'].map(db.getAll),
-  ]);
+  const [food, water, sleep, targets, weighIns, workouts, exercises] =
+    await Promise.all(['food', 'water', 'sleep', 'targets', 'weighIns', 'workouts', 'exercises'].map((store) => db.getAll(store)));
   page.append(pageHeader('Progress'));
   db.onChange((stores) => stores.includes('weighIns') && refresh(), { signal }); // logged from the button here
   if (![food, water, sleep, weighIns, workouts].some((records) => records.length)) {
@@ -300,7 +247,6 @@ async function overview(page, today, signal) {
   }
   const allRows = dailyRows({ food, water, sleep, targets }, start, today);
   const lifts = liftHistory(workouts, exercises);
-  const calendar = calendarCard(workouts, today);
   const content = h('div', {});
   const draw = () => {
     const { from } = lastDays(today, RANGE_DAYS[range]);
@@ -308,9 +254,10 @@ async function overview(page, today, signal) {
     const weeks = weeklyAverages(allRows.filter((row) => row.day >= startOfWeek(from)), today);
     const [calories, protein, ...others] = MEASURES.map((measure) => measureCard(measure, rows, weeks, today));
     content.replaceChildren(calories, protein, weightCard(weighIns, today), ...others,
-      ...[weeklyTable(weeks)].filter(Boolean), liftsCard(lifts, today), calendar);
+      ...[weeklyTable(weeks)].filter(Boolean), liftsCard(lifts, today));
   };
-  page.append(segmented({ label: 'Time shown', options: RANGES, value: range, onChange: (value) => { range = value; draw(); } }), content);
+  page.append(calendarCard({ food, water, sleep, targets, weighIns, workouts }, today),
+    segmented({ label: 'Time shown', options: RANGES, value: range, onChange: (value) => { range = value; draw(); } }), content);
   draw();
 }
 
