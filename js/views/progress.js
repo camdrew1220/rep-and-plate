@@ -4,12 +4,15 @@
 import { fitTrend, lastDays } from '../charts.js';
 import * as db from '../db.js';
 import { addDays, dayToDate, formatDay, startOfWeek } from '../dates.js';
+import { weighInBefore } from '../habits.js';
 import { icon } from '../icons.js';
 import {
   RANGE_DAYS, addMonths, dailyRows, describeExercise, fourWeekChange, liftChange, liftHistory, monthCells, summarize, weeklyAverages, weightPoints,
 } from '../progress.js';
-import { emptyState, formatNumber, h, pageHeader, segmented, sheet } from '../ui.js';
+import { emptyState, formatNumber, h, pageHeader, segmented, sheet, subHeader } from '../ui.js';
+import { refresh } from '../router.js';
 import { bars, dayChart, dots, legend, levels, line, toSpans } from './progress-charts.js';
+import { openWeighIn } from './weigh-in-sheet.js';
 
 const RANGES = [['week', '1 week'], ['month', '1 month'], ['quarter', '3 months']];
 const LIFT_RANGES = [['month', '1 month'], ['quarter', '3 months'], ['all', 'All']];
@@ -102,16 +105,20 @@ function weeklyTable(allWeeks) {
 
 // ---- Body weight ----
 
-function weightCard(allPoints, today) {
+function weightCard(weighIns, today) {
   const color = 'var(--accent)';
-  const logLink = h('a', { class: 'btn btn-block progress-log', href: '#/today?weigh=1' }, icon('weight', 20), 'Log weight');
+  const logButton = h('button', {
+    type: 'button', class: 'btn btn-block progress-log',
+    onclick: () => openWeighIn({ day: today, entry: weighIns.find(({ date }) => date === today), previous: weighInBefore(weighIns, addDays(today, -1)) }),
+  }, icon('weight', 20), 'Log weight');
+  const allPoints = weightPoints(weighIns);
   // One week holds a single weigh-in, so the shortest view here is four weeks.
   const { from, to } = lastDays(today, Math.max(28, RANGE_DAYS[range]));
   const points = allPoints.filter((point) => point.day >= from && point.day <= to);
   const latest = allPoints.at(-1);
   if (!points.length) {
     return h('section', { class: 'card' }, cardHead('Body weight', latest && figure(formatNumber(latest.value), 'lb'), latest ? ['Last weighed', formatDay(latest.day, today)] : [], color),
-      emptyNote(latest ? 'No weigh-ins in this time.' : 'Your weight trend starts with the first weigh-in.'), logLink);
+      emptyNote(latest ? 'No weigh-ins in this time.' : 'Your weight trend starts with the first weigh-in.'), logButton);
   }
   const change = fourWeekChange(allPoints, today);
   const trend = fitTrend(points);
@@ -134,7 +141,7 @@ function weightCard(allPoints, today) {
       trend && { kind: 'line', color, text: `Trend: ${trendText(trend.perWeek)}` },
     ]),
     range === 'week' && h('p', { class: 'progress-foot' }, 'Weight always shows at least 4 weeks.'),
-    logLink);
+    logButton);
 }
 
 const trendText = (perWeek) => (Math.abs(perWeek) < 0.05 ? 'steady' : `${signed(perWeek)} a week`);
@@ -165,9 +172,8 @@ function liftPage(page, lift, today) {
   const color = 'var(--accent)';
   const second = 'var(--muted)';
   const content = h('div', {});
-  const back = h('a', { class: 'progress-back', href: '#/progress' }, icon('back', 20), 'Progress');
   if (!lift) {
-    page.append(back, emptyState('progress', 'No sets logged for this lift', 'Finish a workout with it and its progress will show here.'));
+    page.append(subHeader('Lift', '/progress'), emptyState('progress', 'No sets logged for this lift', 'Finish a workout with it and its progress will show here.'));
     return;
   }
   const { sessions } = lift;
@@ -221,7 +227,7 @@ function liftPage(page, lift, today) {
         rows.length > SESSIONS_SHOWN && more,
         h('p', { class: 'progress-foot' }, 'The estimate is what you could lift once, judged from your best set. It is less exact above 10 reps.')));
   };
-  page.append(back, pageHeader(lift.name),
+  page.append(subHeader(lift.name, '/progress'),
     segmented({ label: 'Time shown', options: LIFT_RANGES, value: liftRange, onChange: (value) => { liftRange = value; draw(); } }), content);
   draw();
 }
@@ -280,19 +286,19 @@ function calendarCard(workouts, today) {
 
 // ---- The page ----
 
-async function overview(page, today) {
+async function overview(page, today, signal) {
   const start = startOfWeek(lastDays(today, RANGE_DAYS.quarter).from);
   const [food, water, sleep, targets, weighIns, workouts, exercises] = await Promise.all([
     ...['food', 'water', 'sleep'].map((store) => db.getRange(store, start, today)),
     ...['targets', 'weighIns', 'workouts', 'exercises'].map(db.getAll),
   ]);
   page.append(pageHeader('Progress'));
+  db.onChange((stores) => stores.includes('weighIns') && refresh(), { signal }); // logged from the button here
   if (![food, water, sleep, weighIns, workouts].some((records) => records.length)) {
     page.append(emptyState('progress', 'No progress to chart yet', 'Log food, water, sleep, your weight or a workout, and trends will show here.'));
     return;
   }
   const allRows = dailyRows({ food, water, sleep, targets }, start, today);
-  const points = weightPoints(weighIns);
   const lifts = liftHistory(workouts, exercises);
   const calendar = calendarCard(workouts, today);
   const content = h('div', {});
@@ -301,7 +307,7 @@ async function overview(page, today) {
     const rows = allRows.filter((row) => row.day >= from);
     const weeks = weeklyAverages(allRows.filter((row) => row.day >= startOfWeek(from)), today);
     const [calories, protein, ...others] = MEASURES.map((measure) => measureCard(measure, rows, weeks, today));
-    content.replaceChildren(calories, protein, weightCard(points, today), ...others,
+    content.replaceChildren(calories, protein, weightCard(weighIns, today), ...others,
       ...[weeklyTable(weeks)].filter(Boolean), liftsCard(lifts, today), calendar);
   };
   page.append(segmented({ label: 'Time shown', options: RANGES, value: range, onChange: (value) => { range = value; draw(); } }), content);
@@ -311,8 +317,8 @@ async function overview(page, today) {
 export default {
   id: 'progress',
   title: 'Progress',
-  async mount(page, { path, today }) {
-    if (path[0] !== 'lift' || !path[1]) return overview(page, today);
+  async mount(page, { path, today, signal }) {
+    if (path[0] !== 'lift' || !path[1]) return overview(page, today, signal);
     const [workouts, exercises] = await Promise.all([db.getAll('workouts'), db.getAll('exercises')]);
     return liftPage(page, liftHistory(workouts, exercises).find((lift) => lift.exerciseId === path[1]), today);
   },

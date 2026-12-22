@@ -8,6 +8,9 @@ let registration = null;
 /** True when opened from the home screen. */
 export const isInstalled = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
+/** True in Safari on an iPhone, where data logged now would not carry over to the home screen app. */
+export const needsInstall = () => navigator.standalone === false;
+
 /** The version running from the cache, such as "3f9a1c2e", or null when not cached yet. */
 export async function installedVersion() {
   if (!('caches' in window) || !navigator.serviceWorker?.controller) return null;

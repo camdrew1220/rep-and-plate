@@ -67,7 +67,11 @@ async function checkWorkouts(colorScheme) {
   await page.goto(`${server.url}#/today`);
   await page.getByText('Continue').tap(); // from the Today tab
   await heading('Push');
-  await page.goto(`${server.url}#/workouts`);
+  await page.goto(`${server.url}#/progress`);
+  await heading('Progress');
+  await page.locator('.tab-bar a', { hasText: 'Workouts' }).tap();
+  await heading('Push'); // straight back to the workout in progress
+  await page.getByLabel('Back', { exact: true }).tap();
   await page.getByText('Continue').waitFor();
   await shot('home-active');
   await page.getByText('Continue').tap();

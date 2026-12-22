@@ -25,10 +25,6 @@ export const saveInTurn = (work) => (queue = queue.then(() => attempt(work)));
 /** Resolves when earlier changes are saved, so a page never opens with old data. */
 export const saved = () => queue;
 
-/** Header of a page below the tab's first page, with a way back. */
-export const subHeader = (title, back, action) => h('header', { class: 'page-header workouts-header' },
-  h('a', { class: 'icon-btn', href: `#${back}`, 'aria-label': 'Back' }, icon('back')), h('h1', {}, title), action);
-
 export const section = (title, ...content) => h('section', { class: 'section' }, h('h2', { class: 'section-title' }, title), content);
 
 /** A row that opens a page: title, small second line, arrow. */

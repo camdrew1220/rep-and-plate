@@ -4,7 +4,7 @@ import * as db from '../db.js';
 import { formatDay } from '../dates.js';
 import { GROUP_LABELS, TYPE_LABELS, filterFoods, groupByDay } from '../food.js';
 import { FOOD_TYPES } from '../schema.js';
-import { emptyState, formatNumber, h, segmented } from '../ui.js';
+import { emptyState, formatNumber, h, segmented, subHeader } from '../ui.js';
 import { icon } from '../icons.js';
 import { entryRow, totalsText } from './food-rows.js';
 
@@ -57,8 +57,7 @@ export async function mountHistory(page, { query, today, signal }) {
   }
 
   page.append(
-    h('header', { class: 'page-header food-history-header' },
-      h('a', { class: 'icon-btn', href: '#/food', 'aria-label': 'Back to Food' }, icon('back')), h('h1', {}, 'History')),
+    subHeader('History', '/food'),
     h('div', { class: 'food-filters' },
       h('div', { class: 'food-search' }, icon('search', 20), search),
       segmented({

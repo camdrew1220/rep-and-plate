@@ -3,10 +3,10 @@
 import * as db from '../db.js';
 import { formatDay } from '../dates.js';
 import { navigate, refresh } from '../router.js';
-import { confirmSheet, h, numberInput, sheet, toast } from '../ui.js';
+import { confirmSheet, h, numberInput, sheet, subHeader, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import { KIND_NAMES, exerciseHistory, formatSets } from '../workouts.js';
-import { attempt, exerciseBrowser, exerciseForm, linkRow, listActions, menuSheet, pickExercises, saveInTurn, section, subHeader } from './workouts-shared.js';
+import { attempt, exerciseBrowser, exerciseForm, linkRow, listActions, menuSheet, pickExercises, saveInTurn, section } from './workouts-shared.js';
 
 const exerciseAddress = (id) => `/workouts/exercises/${encodeURIComponent(id)}`;
 

@@ -6,6 +6,7 @@
   --bg: #f3f5f2;
   --card: #ffffff;
   --inset: #eaeee9;       /* fields and controls inside a card */
+  --selected: #ffffff;    /* the chosen part of a segmented control */
   --line: #dfe4de;
   --text: #141815;
   --muted: #5b655e;
@@ -53,6 +54,7 @@
     --bg: #0d100e;
     --card: #191d1a;
     --inset: #262b27;
+    --selected: #48504a;
     --line: #2c322e;
     --text: #f1f4f1;
     --muted: #9ea8a1;

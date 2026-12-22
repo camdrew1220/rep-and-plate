@@ -25,6 +25,10 @@ export const formatNumber = (value) => value.toLocaleString('en-US', { maximumFr
 /** A page's large title, with an optional button or control on the right. */
 export const pageHeader = (title, action) => h('header', { class: 'page-header' }, h('h1', {}, title), action);
 
+/** Header of a page below a tab's first page, with a way back. `back` is an address such as "/food". */
+export const subHeader = (title, back, action) => h('header', { class: 'page-header sub-header' },
+  h('a', { class: 'icon-btn', href: `#${back}`, 'aria-label': 'Back' }, icon('back')), h('h1', {}, title), action);
+
 /** Reads a typed number ("1,850", "7.5"). Returns null when blank or not a number. */
 export function parseNumber(value) {
   const cleaned = String(value).replaceAll(',', '').trim();

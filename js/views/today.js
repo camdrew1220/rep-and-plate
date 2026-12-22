@@ -1,15 +1,16 @@
-// The Today tab: one day at a glance. #/today is today, #/today?day=2026-12-20 an earlier day,
-// and #/today?weigh=1 opens the weigh-in sheet.
+// The Today tab: one day at a glance. #/today is today, #/today?day=2026-12-20 an earlier day.
 
 import * as db from '../db.js';
 import { backupIsDue } from '../backup.js';
 import { addDays, dayKey, dayToDate, formatDay, isDayKey } from '../dates.js';
 import { dailyTotals, left, nextTemplate, remainingText, targetStreak, weighInBefore, weighInIsDue, workoutsInWeek } from '../habits.js';
 import { icon } from '../icons.js';
+import { needsInstall } from '../pwa.js';
 import { navigate } from '../router.js';
 import { targetsOn } from '../targets.js';
 import { isFinished } from '../totals.js';
 import { formatNumber, h, toast, trySave } from '../ui.js';
+import { exportBackup } from './export-backup.js';
 import { openAddFood } from './food-entry.js';
 import { openSleep, openWater } from './today-sheets.js';
 import { openWeighIn } from './weigh-in-sheet.js';
@@ -217,7 +218,7 @@ export default {
       streaks.replaceChildren(...(isToday ? [section('Streaks', streakTiles(data, today))] : []));
       backup.replaceChildren(...(isToday && backupIsDue(settings)
         ? [notice('download', settings.lastBackupAt == null ? 'You have not saved a backup yet.' : `Last backup: ${formatDay(dayKey(new Date(settings.lastBackupAt)), today)}.`,
-          h('a', { class: 'btn', href: '#/settings' }, 'Back up'))] : []));
+          h('button', { type: 'button', class: 'btn', onclick: exportBackup }, 'Back up'))] : []));
     };
 
     let latest = 0;
@@ -234,17 +235,14 @@ export default {
     }, signal);
 
     draw();
-    page.append(dayHeader(day, today), nudge,
+    const install = isToday && needsInstall() &&
+      notice('download', 'Add the app to your home screen before you start. It keeps its own data.', h('a', { class: 'btn', href: '#/settings' }, 'How'));
+    page.append(...[dayHeader(day, today), install, nudge,
       h('div', { class: 'card today-stack' },
         h('div', { class: 'today-rings' }, rings.calories.element, h('div', { class: 'today-rings-side' }, rings.protein.element, rings.water.element)),
         summary,
         h('div', { class: 'today-food-buttons' },
           addFood('meal', 'Add meal'), addFood('snack', 'Add snack'))),
-      waterCard, bodyCard, section('Workout', workout), streaks, backup);
-
-    if (query.has('weigh')) {
-      history.replaceState(null, '', '#/today'); // so a redraw does not open it again
-      setTimeout(() => signal.aborted || weigh());
-    }
+      waterCard, bodyCard, section('Workout', workout), streaks, backup].filter(Boolean));
   },
 };

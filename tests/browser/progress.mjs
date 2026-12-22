@@ -46,7 +46,7 @@ for (const colorScheme of ['light', 'dark']) {
   await page.waitForTimeout(250);
   await fits('lift');
   await shot('lift');
-  await page.locator('.progress-back').tap();
+  await page.getByLabel('Back').tap();
   await page.locator('h1', { hasText: /^Progress$/ }).waitFor();
   assert.equal(await page.getByRole('button', { name: '3 months' }).getAttribute('aria-pressed'), 'true');
 

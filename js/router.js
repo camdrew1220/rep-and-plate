@@ -6,7 +6,7 @@ import { icon } from './icons.js';
 import { dayKey } from './dates.js';
 
 let views = [];
-let current = null; // { hash, controller }
+let current = null; // { hash, tab, controller }
 let latest = 0;
 
 /** "#/food/history?type=dinner" → { tab: 'food', path: ['history'], query: URLSearchParams } */
@@ -45,7 +45,7 @@ async function show({ keepScroll = false } = {}) {
   const controller = new AbortController();
   const page = h('div', { class: `page page-${view.id}` });
   try {
-    await view.mount(page, { path: route.path, query: route.query, today: dayKey(), signal: controller.signal });
+    await view.mount(page, { path: route.path, query: route.query, from: current?.tab, today: dayKey(), signal: controller.signal });
   } catch (error) {
     console.error(error);
     page.replaceChildren(emptyState('close', 'This page could not open', 'Your data is still saved. Close the app and open it again.'));
@@ -55,7 +55,7 @@ async function show({ keepScroll = false } = {}) {
   current?.controller.abort();
   const moved = current?.hash !== location.hash;
   if (moved && current) closeSheets();
-  current = { hash: location.hash, controller };
+  current = { hash: location.hash, tab: view.id, controller };
   if (!keepScroll) page.classList.add('page-enter');
   document.querySelector('#app').replaceChildren(page);
   if (!keepScroll) window.scrollTo(0, 0);
@@ -68,7 +68,7 @@ async function show({ keepScroll = false } = {}) {
 
 /**
  * Starts routing. Each view is { id, title, mount(page, context) }. mount fills `page`
- * (it may be async) and gets { path, query, today, signal }. `signal` aborts when the
+ * (it may be async) and gets { path, query, from, today, signal }. `from` is the tab shown before. `signal` aborts when the
  * page is left: pass it to onChange() and addEventListener so they stop by themselves.
  */
 export function startRouter(tabViews) {
