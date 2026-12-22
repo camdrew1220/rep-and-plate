@@ -82,6 +82,8 @@
 .card-inset .row + .row { border-color: color-mix(in srgb, var(--muted) 25%, transparent); }
 .row-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .row-unit { color: var(--muted); }
+/* Same width after every input, so a column of inputs lines up. */
+.row-input + .row-unit { width: 3.4em; }
 .row-button { color: var(--accent); font-weight: 550; }
 .row-button:active { background: var(--inset); }
 .row-danger { color: var(--danger); }

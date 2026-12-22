@@ -36,6 +36,8 @@ export const refresh = () => show({ keepScroll: true });
 
 async function show({ keepScroll = false } = {}) {
   const turn = ++latest;
+  // On iOS a tap on a link leaves the field focused, so finish its entry (and save it) first.
+  document.activeElement?.blur();
   const route = parseHash(location.hash);
   const view = views.find(({ id }) => id === route.tab);
   if (!view) return navigate(`/${views[0].id}`, { replace: true });

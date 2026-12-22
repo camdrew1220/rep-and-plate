@@ -32,13 +32,13 @@ const section = (title, rows, note) =>
 
 const numberRow = (label, unit, options, dot) =>
   h('label', { class: 'row' }, dot && h('span', { class: `dot dot-${dot}` }), h('span', { class: 'row-label' }, label),
-    numberInput({ ...options, class: 'row-input' }), h('span', { class: 'row-unit' }, unit));
+    numberInput({ ...options, class: 'row-input', 'aria-label': `${label}, ${unit}` }), h('span', { class: 'row-unit' }, unit));
 
 const buttonRow = (iconName, label, onclick, extra = '') =>
   h('button', { type: 'button', class: `row row-button ${extra}`, onclick }, icon(iconName, 22), h('span', { class: 'row-label' }, label));
 
 function targetsSection(targets) {
-  return section('Daily targets', [
+  return section('Targets', [
     TARGETS.map(([key, label, unit]) => numberRow(label, unit, {
       value: targets[key], ...TARGET_LIMITS[key], onCommit: (value) => save(() => db.setTargets({ [key]: value })),
     }, key === 'weeklyWorkouts' ? 'accent' : key)),
